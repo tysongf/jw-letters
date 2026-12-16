@@ -17,7 +17,7 @@ export default {
         <ul>
           <li><strong>Aucune autorisation Internet :</strong> l'application ne déclare pas la permission <code>INTERNET</code> dans son manifeste Android et ne peut ni envoyer ni recevoir de données sur un réseau.</li>
           <li><strong>Aucune analyse ni suivi tiers :</strong> aucun SDK d'analyse, identifiant publicitaire ou outil de rapport de plantage n'est intégré.</li>
-          <li><strong>Enregistrement local facultatif des lettres :</strong> les données non enregistrées n'existent qu'en mémoire vive pendant que l'application est ouverte et sont effacées à sa fermeture. Si vous choisissez « Enregistrer sur cet appareil » ou « Enregistrer et écrire une autre », ces lettres sont enregistrées uniquement dans un fichier privé du dossier sans sauvegarde de l'application (<code>noBackupFilesDir</code>) pour les retrouver plus tard. Elles ne sont jamais envoyées et peuvent être supprimées une par une ou via « Tout effacer ».</li>
+          <li><strong>Aucune donnée personnelle enregistrée :</strong> votre nom, courriel facultatif, téléphone facultatif, région choisie, destinataire sélectionné et lettre rédigée n'existent qu'en mémoire vive pendant que l'application est ouverte et sont effacés à sa fermeture.</li>
           <li><strong>Sauvegardes et protection d'écran :</strong> les sauvegardes cloud Android et les transferts entre appareils sont désactivés (<code>allowBackup="false"</code> et règles d'exclusion). L'application active <code>FLAG_SECURE</code> pour bloquer les captures d'écran et masquer votre texte dans l'aperçu des applications récentes.</li>
           <li><strong>Données de référence intégrées :</strong> les répertoires publics d'élus, modèles de lettres, faits par pays et drapeaux sont inclus en lecture seule dans l'application (copiés une seule fois dans un dossier exclu des sauvegardes pour lire la base de référence).</li>
           <li><strong>Suggestion locale de langue et de pays :</strong> la liste de langues et le fuseau horaire de l'appareil sont lus localement pour suggérer une langue et un pays. Votre région n'est jamais devinée et rien ne quitte l'appareil.</li>
@@ -29,7 +29,7 @@ export default {
         <h2>2. Le site web</h2>
         <p>Le site web associé est un site statique sans serveur applicatif lors de l'exécution :</p>
         <ul>
-          <li><strong>Aucun compte ni cookie, enregistrement local facultatif :</strong> nous ne créons aucun compte et ne déposons aucun cookie. Les saisies non enregistrées restent uniquement en mémoire. Si vous choisissez d'enregistrer une lettre sur cet appareil, elle est écrite uniquement dans le <code>localStorage</code> de votre navigateur pour être copiée, imprimée ou envoyée plus tard. Vous pouvez supprimer chaque lettre ou tout effacer à tout moment.</li>
+          <li><strong>Aucun compte, témoin de connexion ou stockage navigateur :</strong> nous ne déposons aucun cookie et n'écrivons rien dans <code>localStorage</code> ou <code>sessionStorage</code>.</li>
           <li><strong>Aucun traceur ni requête tierce :</strong> une politique de sécurité du contenu (CSP) stricte limite les scripts, styles et connexions à cette origine uniquement, et une politique <code>no-referrer</code> empêche l'envoi d'en-têtes de provenance.</li>
           <li><strong>Génération locale des lettres et PDF :</strong> tout ce que vous saisissez et chaque lettre ou PDF généré restent dans l'onglet de votre navigateur.</li>
           <li><strong>Suggestion locale de langue et de pays :</strong> les paramètres linguistiques et le fuseau horaire du navigateur sont lus localement sans géolocalisation par adresse IP.</li>
@@ -51,7 +51,7 @@ export default {
       <section class="card">
         <h2>4. Conservation, suppression des données et enfants</h2>
         <ul>
-          <li><strong>Aucun stockage serveur et contrôle total sur l'appareil :</strong> comme nous ne créons pas de comptes et ne collectons ni ne transmettons de renseignements personnels, aucune donnée personnelle n'est conservée sur un serveur. Les lettres que vous choisissez d'enregistrer restent uniquement sur votre appareil et peuvent être supprimées individuellement ou toutes ensemble via « Tout effacer » (ou en désinstallant l'application / en effaçant les données du site).</li>
+          <li><strong>Aucun compte et aucune donnée à supprimer :</strong> comme nous ne créons pas de comptes et ne collectons ni ne conservons de renseignements personnels, aucune donnée personnelle n'est stockée sur un serveur ou enregistrée sur votre appareil. Fermer l'application ou l'onglet efface immédiatement votre session.</li>
           <li><strong>Confidentialité des enfants :</strong> l'application et le site ne collectant aucune donnée personnelle auprès de quiconque, nous ne collectons sciemment aucune information personnelle concernant les enfants.</li>
         </ul>
       </section>
@@ -81,7 +81,7 @@ export default {
         <ul>
           <li><strong>Keine Internetberechtigung:</strong> Die App deklariert keine <code>INTERNET</code>-Berechtigung im Android-Manifest und kann keine Daten über ein Netzwerk senden oder empfangen.</li>
           <li><strong>Keine Analyse- oder Tracking-SDKs:</strong> Es sind keine Analyse-Bibliotheken, Werbe-IDs oder Absturzbericht-Dienste eingebunden.</li>
-          <li><strong>Optionale lokale Speicherung von Briefen:</strong> Nicht gespeicherte Eingaben verbleiben nur im Arbeitsspeicher, solange die App geöffnet ist, und werden beim Schließen verworfen. Wenn Sie auf „Brief lokal speichern“ oder „Speichern und weiteren schreiben“ tippen, werden diese Briefe ausschließlich in einer privaten Datei im nicht gesicherten Verzeichnis der App (<code>noBackupFilesDir</code>) abgelegt. Sie werden niemals versendet und können jederzeit einzeln oder über „Alle löschen“ entfernt werden.</li>
+          <li><strong>Keine dauerhafte Speicherung persönlicher Eingaben:</strong> Ihr Name, optionale E-Mail-Adresse, optionale Telefonnummer, gewählte Region, ausgewählter Empfänger und der Briefentwurf verbleiben nur im Arbeitsspeicher, solange die App geöffnet ist, und werden beim Schließen verworfen.</li>
           <li><strong>Backups und Bildschirmschutz:</strong> Android-Cloud-Backups und Geräteübertragungen sind deaktiviert (<code>allowBackup="false"</code> und Ausschlussregeln). Die App aktiviert <code>FLAG_SECURE</code>, um Screenshots zu blockieren und Inhalte aus der Vorschau der zuletzt genutzten Apps fernzuhalten.</li>
           <li><strong>Mitgelieferte Referenzdaten:</strong> Öffentliche Verzeichnisse von Abgeordneten, Briefvorlagen, Länderfakten und Flaggen sind schreibgeschützt im App-Paket enthalten (einmalig in ein nicht gesichertes Verzeichnis kopiert, um die Referenzdatenbank zu lesen).</li>
           <li><strong>Lokale Sprach- und Ländererkennung:</strong> Spracheinstellungen und Zeitzone Ihres Geräts werden ausschließlich lokal geprüft, um Sprache und Land vorzuschlagen. Ihre Region wird nie geraten, und nichts verlässt das Gerät.</li>
@@ -93,7 +93,7 @@ export default {
         <h2>2. Die Website</h2>
         <p>Die zugehörige Website ist eine statische Seite ohne Anwendungsserver zur Laufzeit:</p>
         <ul>
-          <li><strong>Keine Konten oder Cookies, optionale lokale Speicherung:</strong> Wir legen keine Konten an und setzen keine Cookies. Nicht gespeicherte Eingaben bleiben nur im Arbeitsspeicher. Wenn Sie einen Brief lokal für später speichern, wird er ausschließlich im <code>localStorage</code> Ihres Browsers auf diesem Gerät abgelegt. Sie können jeden gespeicherten Brief einzeln entfernen oder alle auf einmal löschen.</li>
+          <li><strong>Keine Konten, Cookies oder Browser-Speicher:</strong> Wir setzen keine Cookies und schreiben nichts in <code>localStorage</code> oder <code>sessionStorage</code>.</li>
           <li><strong>Keine Tracker oder Drittanbieter-Anfragen:</strong> Eine strikte Content-Security-Policy beschränkt Skripte, Stile und Verbindungen auf diese Herkunft, und eine <code>no-referrer</code>-Richtlinie verhindert Referrer-Header.</li>
           <li><strong>Brief- und PDF-Erzeugung im Browser:</strong> Alles, was Sie eingeben, und jedes erstellte Schreiben oder PDF verbleibt in Ihrem Browser-Tab.</li>
           <li><strong>Lokaler Sprach- und Ländervorschlag:</strong> Browsersprache und Zeitzone werden lokal ohne IP-Geolokalisierung ausgewertet.</li>
@@ -115,7 +115,7 @@ export default {
       <section class="card">
         <h2>4. Aufbewahrung, Löschung und Kinder</h2>
         <ul>
-          <li><strong>Keine Serverspeicherung und volle Kontrolle vor Ort:</strong> Da wir keine Benutzerkonten anlegen und keine personenbezogenen Daten erheben oder übertragen, liegen keinerlei Daten auf einem Server. Gespeicherte Briefe verbleiben ausschließlich auf Ihrem eigenen Gerät und lassen sich einzeln oder vollständig über „Alle löschen“ (sowie durch Deinstallation der App oder Löschen der Website-Daten) entfernen.</li>
+          <li><strong>Keine Konten und keine zu löschenden Daten:</strong> Da wir keine Benutzerkonten anlegen und keine personenbezogenen Daten erheben oder speichern, liegen weder auf Servern noch auf Ihrem Gerät gespeicherte persönliche Daten vor. Das Schließen der App oder des Browser-Tabs beendet die Sitzung sofort.</li>
           <li><strong>Datenschutz für Kinder:</strong> Da weder App noch Website personenbezogene Daten von irgendjemandem erheben, werden wissentlich keine Daten von Kindern erfasst.</li>
         </ul>
       </section>
@@ -145,7 +145,7 @@ export default {
         <ul>
           <li><strong>Sin permiso de Internet:</strong> la aplicación no declara el permiso <code>INTERNET</code> en su manifiesto de Android y no puede enviar ni recibir datos por la red.</li>
           <li><strong>Sin analíticas ni rastreo de terceros:</strong> no incluye SDK de analíticas, identificadores publicitarios ni bibliotecas de informes de fallos.</li>
-          <li><strong>Guardado local opcional de cartas:</strong> los datos no guardados existen solo en memoria mientras la aplicación está abierta y se descartan al cerrarla. Si elige pulsar «Guardar carta localmente» o «Guardar y escribir otra», esas cartas se guardan únicamente en un archivo privado dentro del directorio sin copia de seguridad de la aplicación (<code>noBackupFilesDir</code>) para usarlas después. Nunca se envían a ningún sitio y puede eliminarlas una a una o con «Borrar todo».</li>
+          <li><strong>Sin guardado de datos personales:</strong> su nombre, correo electrónico opcional, teléfono opcional, región elegida, destinatario seleccionado y borrador de carta existen solo en memoria mientras la aplicación está abierta y se descartan al cerrarla.</li>
           <li><strong>Copias de seguridad y protección de pantalla:</strong> las copias de seguridad en la nube de Android y la transferencia entre dispositivos están desactivadas (<code>allowBackup="false"</code> y reglas de exclusión). La aplicación activa <code>FLAG_SECURE</code> para impedir capturas de pantalla y ocultar sus datos en la vista de aplicaciones recientes.</li>
           <li><strong>Datos de referencia incluidos:</strong> los directorios públicos de representantes, plantillas de cartas, datos por país y banderas vienen empaquetados en modo de solo lectura dentro de la aplicación (copiados una sola vez a un directorio sin copia de seguridad únicamente para leer la base de referencia).</li>
           <li><strong>Sugerencia local de idioma y país:</strong> la lista de idiomas y la zona horaria del dispositivo se consultan localmente en su dispositivo para sugerir idioma y país. Nunca se adivina su región y nada sale del dispositivo.</li>
@@ -157,7 +157,7 @@ export default {
         <h2>2. El sitio web</h2>
         <p>El sitio web complementario es un sitio estático sin servidor de aplicaciones en tiempo de ejecución:</p>
         <ul>
-          <li><strong>Sin cuentas ni cookies, guardado local opcional:</strong> no creamos cuentas ni establecemos cookies. Las entradas no guardadas quedan solo en memoria. Si decide guardar una carta para más tarde, se guarda únicamente en el <code>localStorage</code> de su navegador en este dispositivo. Puede eliminar cualquier carta o borrar todas en cualquier momento.</li>
+          <li><strong>Sin cuentas, cookies ni almacenamiento del navegador:</strong> no establecemos cookies ni escribimos nada en <code>localStorage</code> o <code>sessionStorage</code>.</li>
           <li><strong>Sin rastreadores ni peticiones a terceros:</strong> una Política de Seguridad de Contenidos (CSP) estricta limita los scripts, estilos y conexiones únicamente a este origen, y una política <code>no-referrer</code> evita enviar cabeceras de referencia.</li>
           <li><strong>Generación local de cartas y PDF:</strong> todo lo que escribe y cada carta o PDF generado permanece en la pestaña de su navegador.</li>
           <li><strong>Sugerencia local de idioma y país:</strong> la configuración de idioma y la zona horaria del navegador se consultan localmente sin geolocalización por IP.</li>
@@ -179,7 +179,7 @@ export default {
       <section class="card">
         <h2>4. Conservación, eliminación de datos y menores</h2>
         <ul>
-          <li><strong>Sin almacenamiento en servidores y control total local:</strong> dado que no creamos cuentas de usuario ni recopilamos ni transmitimos información personal, no existe ningún dato personal guardado en servidores. Las cartas que elija guardar permanecen estrictamente en su propio dispositivo y pueden borrarse individualmente o todas a la vez con «Borrar todo» (o al desinstalar la aplicación / borrar los datos del sitio).</li>
+          <li><strong>Sin cuentas ni datos que eliminar:</strong> dado que no creamos cuentas de usuario ni recopilamos ni guardamos información personal, no existen datos personales almacenados en ningún servidor ni guardados en su dispositivo para eliminar. Cerrar la aplicación o la pestaña del navegador borra su sesión de inmediato.</li>
           <li><strong>Privacidad infantil:</strong> dado que ni la aplicación ni el sitio web recopilan información personal de nadie, no recopilamos conscientemente información personal de menores.</li>
         </ul>
       </section>

@@ -53,31 +53,7 @@ data class RepForLetter(
     val category: String? = null, val level: String? = null,
 )
 
-@Serializable
 data class Letter(
     val subject: String, val greeting: String, val paragraphs: List<String>, val closing: String,
     val signature: List<String>, val sources: List<Source>, val sourcesLabel: String, val text: String,
-)
-
-@Serializable
-data class SavedRep(
-    val id: String,
-    val name: String,
-    val role: String,
-    val body: String,
-    val email: String? = null,
-    val website: String? = null,
-    val contactUrl: String? = null,
-)
-
-@Serializable
-data class SavedLetter(
-    val id: String,
-    val savedAt: Long,
-    val lang: String,
-    val country: String,
-    val concernCode: String,
-    val concernName: String,
-    val rep: SavedRep,
-    val letter: Letter,
 )

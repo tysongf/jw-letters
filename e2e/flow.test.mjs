@@ -75,7 +75,8 @@ for (const c of CASES) {
     assert.equal(await page.inputValue('#lang'), c.locale.split('-')[0]);
     assert.equal(await page.evaluate(() => document.documentElement.lang), c.locale.split('-')[0]);
     await toStep5(page, { region: c.region, concern: c.concern });
-    assert.match((await page.textContent('.preview')).trim(), c.greeting);
+    assert.match((await page.textContent('.letter-greeting')).trim(), c.greeting);
+    assert.ok((await page.textContent('.letter-subject')).trim().length > 0);
     assert.doesNotMatch(await page.textContent('.preview'), /\{\w+\}|undefined/);
     const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('button', { hasText: /PDF/ }).first().click()]);
     assert.equal(dl.suggestedFilename(), 'letter.pdf');
@@ -85,38 +86,23 @@ for (const c of CASES) {
   });
 }
 
-test('wizard loop & local persistence: save multiple letters, reload, export all PDF, delete, clear', async () => {
+test('wizard loop: write another letter keeps sender and returns to representative step with zero storage', async () => {
   const { ctx, page, errors } = await open('en-US');
   await toStep5(page, { region: 'WA', concern: 'RU', repIndex: 0, name: 'Loop Writer' });
 
-  await page.locator('button', { hasText: 'Save and write another' }).click();
+  await page.locator('button', { hasText: 'Write another letter' }).click();
   await page.waitForSelector('.rep');
-  assert.equal(await page.locator('.saved-list > li').count(), 1);
-  assert.equal(await page.locator('.rep .badge').count(), 1);
 
   await page.locator('.rep').nth(3).click();
   await nextBtn(page).click();
   await page.waitForSelector('#name');
   assert.equal(await page.inputValue('#name'), 'Loop Writer');
   await nextBtn(page).click();
-  await page.waitForSelector('.preview');
-  await page.locator('button', { hasText: 'Save letter locally' }).click();
-  assert.equal(await page.locator('.saved-list > li').count(), 2);
+  await page.waitForSelector('.preview.letter-sheet');
+  assert.ok((await page.textContent('.letter-subject')).trim().length > 0);
 
-  await page.reload();
-  await page.waitForSelector('#country');
-  assert.equal(await page.locator('.saved-list > li').count(), 2);
-
-  const [dl] = await Promise.all([page.waitForEvent('download'), page.locator('button', { hasText: 'Download all as PDF' }).click()]);
-  assert.equal(dl.suggestedFilename(), 'letters.pdf');
-
-  await page.locator('.saved-list > li').first().locator('button', { hasText: 'Delete' }).click();
-  assert.equal(await page.locator('.saved-list > li').count(), 1);
-
-  await page.locator('button', { hasText: 'Clear all' }).click();
-  assert.equal(await page.locator('.saved-card').count(), 0);
-  const stored = await page.evaluate(() => localStorage.getItem('jw-letters:saved:v1'));
-  assert.equal(stored, null);
+  const stored = await page.evaluate(() => JSON.stringify([localStorage, sessionStorage, document.cookie]));
+  assert.equal(stored, '[{},{},""]', 'nothing written to storage or cookies');
   assert.deepEqual(errors, []);
   await ctx.close();
 });
@@ -136,7 +122,7 @@ test('privacy: nothing typed ever leaves the browser, and only same-origin GETs 
   await ctx.close();
 });
 
-test('accessibility (axe, WCAG 2.1 AA): every wizard step, saved letters, and each language', async () => {
+test('accessibility (axe, WCAG 2.1 AA): every wizard step and each language', async () => {
   const { ctx, page } = await open('en-US');
   await axe(page, 'step 1');
   await page.selectOption('#region', 'WA');
@@ -152,10 +138,8 @@ test('accessibility (axe, WCAG 2.1 AA): every wizard step, saved letters, and ea
   await axe(page, 'step 4 (sender)');
   await page.fill('#name', 'Test Person');
   await nextBtn(page).click();
-  await page.waitForSelector('.preview');
-  await page.locator('button', { hasText: 'Save letter locally' }).click();
-  await page.waitForSelector('.saved-card');
-  await axe(page, 'step 5 and saved letters');
+  await page.waitForSelector('.preview.letter-sheet');
+  await axe(page, 'step 5 letter sheet');
   for (const l of ['fr', 'de', 'es']) { await page.selectOption('#lang', l); await axe(page, `language ${l}`); }
   await ctx.close();
 });
@@ -187,11 +171,9 @@ test('keyboard: the whole flow works without a mouse', async () => {
 test('print stylesheet shows only the letter', async () => {
   const { ctx, page } = await open('en-US');
   await toStep5(page, { region: 'WA' });
-  await page.locator('button', { hasText: 'Save letter locally' }).click();
-  await page.waitForSelector('.saved-card');
   await page.emulateMedia({ media: 'print' });
   assert.ok(await page.locator('.preview').isVisible());
-  for (const sel of ['header', 'footer', '.actions', '.send', '.stepper', '.wizard-nav', '.saved-card']) {
+  for (const sel of ['header', 'footer', '.actions', '.send', '.stepper', '.wizard-nav']) {
     assert.ok(!(await page.locator(sel).first().isVisible()), `${sel} hidden in print`);
   }
   await ctx.close();

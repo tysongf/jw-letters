@@ -49,7 +49,7 @@
     <string name="error">Impossible de charger les données. Veuillez réessayer.</string>
     <string name="about_title">À propos de cet outil</string>
     <string name="about_independent">Il s\'agit d\'un outil indépendant pour écrire aux élus au sujet de la liberté de conscience et de religion. Il n\'est ni géré par un gouvernement, un parti politique ou une organisation religieuse, ni affilié à l\'un d\'eux.</string>
-    <string name="about_privacy">Pas de compte, pas de témoins de connexion, pas de statistiques. Ce que vous saisissez reste dans votre navigateur et n\'est jamais envoyé. Les lettres que vous choisissez d\'enregistrer restent uniquement sur cet appareil jusqu\'à ce que vous les effaciez. Comme pour tout site web, votre connexion révèle votre adresse IP à l\'hébergeur qui sert ces fichiers.</string>
+    <string name="about_privacy">Pas de compte, pas de témoins de connexion, pas de statistiques. Ce que vous saisissez reste dans votre navigateur et n\'est jamais envoyé. Comme pour tout site web, votre connexion révèle votre adresse IP à l\'hébergeur qui sert ces fichiers.</string>
     <string name="about_facts" formatted="true">Les faits de chaque lettre sont cités en dessous et sont à jour au %1$s. La plupart des chiffres de personnes emprisonnées sont fournis par les Témoins de Jéhovah et ne sont corroborés de façon indépendante que lorsque cela est indiqué.</string>
     <string name="ph_recipient">[Destinataire]</string>
     <string name="ph_name">[Votre nom]</string>
@@ -67,16 +67,6 @@
     <string name="back">Retour</string>
     <string name="next">Suivant</string>
     <string name="choose_one">Choisissez un élu</string>
-    <string name="save_letter">Enregistrer sur cet appareil</string>
-    <string name="saved">Enregistrée</string>
-    <string name="save_and_another">Enregistrer et écrire une autre</string>
     <string name="write_another">Écrire une autre lettre</string>
-    <string name="saved_letters_title" formatted="true">Lettres enregistrées (%1$s)</string>
-    <string name="saved_letters_note">Enregistrées uniquement sur cet appareil pour les copier, imprimer ou envoyer plus tard. Rien n\'est envoyé à aucun serveur.</string>
-    <string name="download_all_pdf">Tout télécharger en PDF</string>
-    <string name="clear_all">Tout effacer</string>
-    <string name="delete_letter">Supprimer</string>
-    <string name="view_letter">Voir la lettre</string>
-    <string name="rep_saved_tag">Enregistrée</string>
     <string name="send_single">Envoyer à ce destinataire</string>
 </resources>

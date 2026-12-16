@@ -50,7 +50,7 @@
     <string name="error">Could not load data. Please try again.</string>
     <string name="about_title">About this tool</string>
     <string name="about_independent">This is an independent tool for writing to elected representatives about freedom of conscience and religion. It is not run by or affiliated with any government, political party or religious organisation.</string>
-    <string name="about_privacy">No accounts, no cookies, no analytics. What you type stays in your browser and is never sent anywhere. Letters you choose to save stay only on this device until you clear them. Like any website, your connection reveals your IP address to the host that serves these files.</string>
+    <string name="about_privacy">No accounts, no cookies, no analytics. What you type stays in your browser and is never sent anywhere. Like any website, your connection reveals your IP address to the host that serves these files.</string>
     <string name="about_facts" formatted="true">The facts in each letter are cited under it and are current to %1$s. Most counts of people imprisoned are reported by Jehovah\'s Witnesses and independently corroborated only where noted.</string>
     <string name="ph_recipient">[Recipient]</string>
     <string name="ph_name">[Your name]</string>
@@ -68,16 +68,6 @@
     <string name="back">Back</string>
     <string name="next">Next</string>
     <string name="choose_one">Choose one representative</string>
-    <string name="save_letter">Save letter locally</string>
-    <string name="saved">Saved</string>
-    <string name="save_and_another">Save and write another</string>
     <string name="write_another">Write another letter</string>
-    <string name="saved_letters_title" formatted="true">Saved letters (%1$s)</string>
-    <string name="saved_letters_note">Saved only on this device so you can copy, print or send them later. Nothing is sent to any server.</string>
-    <string name="download_all_pdf">Download all as PDF</string>
-    <string name="clear_all">Clear all</string>
-    <string name="delete_letter">Delete</string>
-    <string name="view_letter">View letter</string>
-    <string name="rep_saved_tag">Saved</string>
     <string name="send_single">Send to this recipient</string>
 </resources>

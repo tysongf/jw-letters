@@ -16,13 +16,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material3.*
 import app.letters.writer.data.FlagIndex
 import app.letters.writer.data.RefData
-import app.letters.writer.data.SavedLettersStore
-import app.letters.writer.domain.SavedLetter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.Locale
-
-private data class AppStateData(val data: RefData, val flags: FlagIndex, val store: SavedLettersStore, val saved: List<SavedLetter>)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,25 +28,37 @@ class MainActivity : ComponentActivity() {
         setContent {
             val colors = if (isSystemInDarkTheme()) {
                 darkColorScheme(
-                    primary = Color(0xFF6BA6E8),
-                    onPrimary = Color(0xFF002D5A),
-                    secondary = Color(0xFF8EC5FC),
+                    primary = Color(0xFF6FB3EE),
+                    onPrimary = Color(0xFF0A244D),
+                    primaryContainer = Color(0xFF1D438A),
+                    onPrimaryContainer = Color(0xFFD9EAFA),
+                    secondary = Color(0xFFDFB963),
+                    onSecondary = Color(0xFF3A2905),
+                    tertiary = Color(0xFFB58AE6),
+                    background = Color(0xFF0C1426),
+                    surface = Color(0xFF131D36),
+                    surfaceVariant = Color(0xFF1C2A4A),
                 )
             } else {
                 lightColorScheme(
-                    primary = Color(0xFF1F5FA8),
+                    primary = Color(0xFF1450A8),
                     onPrimary = Color.White,
+                    primaryContainer = Color(0xFFDDEAF9),
+                    onPrimaryContainer = Color(0xFF1450A8),
+                    secondary = Color(0xFFD5A64C),
+                    onSecondary = Color(0xFF13203D),
+                    tertiary = Color(0xFF541892),
+                    background = Color(0xFFF3F6FC),
+                    surface = Color.White,
+                    surfaceVariant = Color(0xFFEAF2FC),
                 )
             }
             MaterialTheme(colorScheme = colors) {
                 val ctx = LocalContext.current
-                val loaded by produceState<AppStateData?>(null) {
-                    value = withContext(Dispatchers.IO) {
-                        val store = SavedLettersStore(ctx)
-                        AppStateData(RefData.open(ctx), FlagIndex.load(ctx), store, store.load())
-                    }
+                val loaded by produceState<Pair<RefData, FlagIndex>?>(null) {
+                    value = withContext(Dispatchers.IO) { RefData.open(ctx) to FlagIndex.load(ctx) }
                 }
-                loaded?.let { state -> LettersApp(state.data, state.flags, state.store, state.saved) }
+                loaded?.let { (data, flags) -> LettersApp(data, flags) }
             }
         }
     }

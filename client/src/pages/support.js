@@ -11,7 +11,7 @@ export default {
           <li>Sélectionnez le pays concerné par la lettre.</li>
           <li>Choisissez un élu (membre du gouvernement, parlementaire national ou élu régional).</li>
           <li>Saisissez votre nom (et éventuellement votre courriel ou téléphone).</li>
-          <li>Relisez la lettre, puis envoyez-la par courriel, copiez-la dans un formulaire de contact, téléchargez un PDF imprimable (sur le site web), ou appuyez sur <strong>Enregistrer et écrire une autre</strong> pour l'enregistrer sur votre appareil et choisir un autre destinataire.</li>
+          <li>Relisez la lettre, puis envoyez-la par courriel, copiez-la dans un formulaire de contact, téléchargez un PDF imprimable (sur le site web), ou appuyez sur <strong>Écrire une autre lettre</strong> pour choisir un autre destinataire.</li>
         </ol>
       </section>
 
@@ -31,7 +31,7 @@ export default {
         <p>Les jeux de données couvrent actuellement l'Allemagne, l'Australie, le Canada, les États-Unis et le Royaume-Uni. Certains parlements limitent l'accès automatisé ou ne publient pas de courriels individuels (par exemple, les députés et sénateurs fédéraux australiens n'affichent que leur site officiel). Les mises à jour des élus sont publiées dans les nouvelles versions de l'application.</p>
 
         <h3>Mon nom, mes coordonnées ou mes lettres sont-ils enregistrés quelque part ?</h3>
-        <p>Rien de ce que vous saisissez n'est envoyé à aucun serveur ni sauvegardé dans le cloud. Les saisies non enregistrées sont effacées à la fermeture de l'application ou de l'onglet. Si vous choisissez explicitement <strong>Enregistrer sur cet appareil</strong> ou <strong>Enregistrer et écrire une autre</strong>, ces lettres restent uniquement sur votre appareil jusqu'à ce que vous les supprimiez ou appuyiez sur <strong>Tout effacer</strong>. Consultez notre <a href="privacy.html" data-page-link="privacy">Politique de confidentialité</a> pour les détails techniques.</p>
+        <p>Non. Rien de ce que vous saisissez ne quitte votre navigateur ou votre appareil Android, et rien n'est enregistré ni sauvegardé. Fermer l'application ou l'onglet efface tout immédiatement. Consultez notre <a href="privacy.html" data-page-link="privacy">Politique de confidentialité</a> pour les détails techniques.</p>
       </section>
 
       <section class="card">
@@ -56,7 +56,7 @@ export default {
           <li>Wählen Sie das betroffene Land aus, über das Sie schreiben möchten.</li>
           <li>Wählen Sie eine gewählte Person aus (Regierungsmitglied, nationale oder regionale Abgeordnete).</li>
           <li>Geben Sie Ihren Namen ein (optional E-Mail und Telefonnummer).</li>
-          <li>Prüfen Sie den Brief, senden Sie ihn per E-Mail, kopieren Sie ihn in ein Kontaktformular, laden Sie auf der Website ein druckbares PDF herunter oder tippen Sie auf <strong>Speichern und weiteren schreiben</strong>, um ihn lokal abzulegen und eine weitere Person auszuwählen.</li>
+          <li>Prüfen Sie den Brief, senden Sie ihn per E-Mail, kopieren Sie ihn in ein Kontaktformular, laden Sie auf der Website ein druckbares PDF herunter oder tippen Sie auf <strong>Weiteren Brief schreiben</strong>, um eine weitere Person auszuwählen.</li>
         </ol>
       </section>
 
@@ -76,7 +76,7 @@ export default {
         <p>Derzeit stehen Datensätze für Australien, Deutschland, Kanada, das Vereinigte Königreich und die Vereinigten Staaten bereit. Einige Parlamente beschränken automatisierte Abrufe oder veröffentlichen keine direkten E-Mail-Adressen (z. B. führen australische Bundesabgeordnete nur offizielle Websites). Aktualisierungen werden mit neuen App-Versionen ausgeliefert.</p>
 
         <h3>Werden mein Name, meine Kontaktdaten oder meine Briefe irgendwo gespeichert?</h3>
-        <p>Nichts, was Sie eingeben, wird an einen Server gesendet oder in der Cloud gesichert. Nicht gespeicherte Eingaben werden beim Schließen der App oder des Tabs verworfen. Wenn Sie ausdrücklich <strong>Brief lokal speichern</strong> oder <strong>Speichern und weiteren schreiben</strong> wählen, bleiben diese Briefe ausschließlich auf Ihrem Gerät, bis Sie sie einzeln entfernen oder <strong>Alle löschen</strong> antippen. Einzelheiten finden Sie in unserer <a href="privacy.html" data-page-link="privacy">Datenschutzerklärung</a>.</p>
+        <p>Nein. Nichts, was Sie eingeben, verlässt Ihren Browser oder Ihr Android-Gerät, und nichts wird gespeichert oder gesichert. Beim Schließen der App oder des Browser-Tabs wird alles sofort verworfen. Einzelheiten finden Sie in unserer <a href="privacy.html" data-page-link="privacy">Datenschutzerklärung</a>.</p>
       </section>
 
       <section class="card">
@@ -101,7 +101,7 @@ export default {
           <li>Seleccione el país de preocupación sobre el que escribe.</li>
           <li>Elija un representante electo (gobierno, legislador nacional o legislador regional).</li>
           <li>Escriba su nombre (y opcionalmente su correo electrónico o teléfono).</li>
-          <li>Revise la carta y luego envíela por correo, cópiela en un formulario de contacto, descargue un PDF imprimible (en el sitio web) o pulse <strong>Guardar y escribir otra</strong> para guardarla en su dispositivo y elegir otro destinatario.</li>
+          <li>Revise la carta y luego envíela por correo, cópiela en un formulario de contacto, descargue un PDF imprimible (en el sitio web) o pulse <strong>Escribir otra carta</strong> para elegir otro destinatario.</li>
         </ol>
       </section>
 
@@ -121,7 +121,7 @@ export default {
         <p>Actualmente cubrimos Alemania, Australia, Canadá, Estados Unidos y Reino Unido. Algunos parlamentos limitan el acceso automatizado o no publican correos individuales (por ejemplo, los parlamentarios federales australianos solo muestran sitios web oficiales). Las actualizaciones se incluyen en nuevas versiones de la aplicación.</p>
 
         <h3>¿Se guardan mi nombre, mis datos de contacto o mis cartas en algún sitio?</h3>
-        <p>Nada de lo que escribe se envía a ningún servidor ni se respalda en la nube. Las entradas no guardadas se descartan al cerrar la aplicación o la pestaña. Si elige explícitamente <strong>Guardar carta localmente</strong> o <strong>Guardar y escribir otra</strong>, esas cartas permanecen solo en su dispositivo hasta que las elimine o pulse <strong>Borrar todo</strong>. Consulte nuestra <a href="privacy.html" data-page-link="privacy">Política de privacidad</a> para ver los detalles técnicos.</p>
+        <p>No. Nada de lo que escribe sale de su navegador ni de su dispositivo Android, y nada se guarda ni se respalda. Al cerrar la aplicación o la pestaña del navegador se borra todo de inmediato. Consulte nuestra <a href="privacy.html" data-page-link="privacy">Política de privacidad</a> para ver los detalles técnicos.</p>
       </section>
 
       <section class="card">

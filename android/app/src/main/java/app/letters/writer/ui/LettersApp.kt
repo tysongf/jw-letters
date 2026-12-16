@@ -28,14 +28,11 @@ import app.letters.writer.BuildConfig
 import app.letters.writer.R
 import app.letters.writer.data.FlagIndex
 import app.letters.writer.data.RefData
-import app.letters.writer.data.SavedLettersStore
 import app.letters.writer.domain.*
 import coil.compose.AsyncImage
 import coil.decode.SvgDecoder
 import coil.request.ImageRequest
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.util.Locale
 
 private val LANG_NAMES = mapOf("en" to "English", "fr" to "Français", "de" to "Deutsch", "es" to "Español")
@@ -43,7 +40,7 @@ private val LANG_FLAG = mapOf("en" to "GB", "fr" to "FR", "de" to "DE", "es" to 
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
-fun LettersApp(data: RefData, flags: FlagIndex, store: SavedLettersStore, initialSaved: List<SavedLetter>) {
+fun LettersApp(data: RefData, flags: FlagIndex) {
     val baseCtx = LocalContext.current
     val scope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
@@ -62,8 +59,6 @@ fun LettersApp(data: RefData, flags: FlagIndex, store: SavedLettersStore, initia
     var name by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
     var phone by remember { mutableStateOf("") }
-    var savedLetters by remember { mutableStateOf(initialSaved) }
-    var expandedSavedId by remember { mutableStateOf<String?>(null) }
     var about by remember { mutableStateOf(false) }
     var showDataSources by remember { mutableStateOf(false) }
 
@@ -95,11 +90,6 @@ fun LettersApp(data: RefData, flags: FlagIndex, store: SavedLettersStore, initia
             sender, regionLabel, countryLabel,
         )
         val preview = letterFor(selectedRep)
-        val currentSavedId = selectedRep?.let { "${it.id}:${concern.code}:$lang" }
-        val isCurrentSaved = currentSavedId != null && savedLetters.any { it.id == currentSavedId }
-        val savedRepIds = remember(savedLetters, concernCode) {
-            savedLetters.filter { it.concernCode == concernCode }.map { it.rep.id }.toSet()
-        }
         val canNext = when (step) {
             1 -> country.isNotEmpty() && region.isNotEmpty()
             2 -> concernCode.isNotEmpty()
@@ -108,29 +98,27 @@ fun LettersApp(data: RefData, flags: FlagIndex, store: SavedLettersStore, initia
             else -> false
         }
 
-        fun buildSavedEntry(): SavedLetter? {
-            val rep = selectedRep ?: return null
-            if (!ready) return null
-            return SavedLetter(
-                id = "${rep.id}:${concern.code}:$lang",
-                savedAt = System.currentTimeMillis(),
-                lang = lang,
-                country = country,
-                concernCode = concern.code,
-                concernName = concern.name.getValue(lang),
-                rep = SavedRep(rep.id, rep.name, rep.role, rep.body, rep.email, rep.website, rep.contactUrl),
-                letter = preview,
-            )
-        }
-
         Scaffold { pad ->
             Column(
                 Modifier.padding(pad).verticalScroll(scrollState).padding(16.dp).fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
             ) {
                 Picker(stringResource(R.string.language), LANG_NAMES.keys.toList(), lang, { LANG_NAMES.getValue(it) }, flags.country(LANG_FLAG.getValue(lang))) { lang = it }
-                Text(stringResource(R.string.title), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.semantics { heading() })
-                Text(stringResource(R.string.tagline))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Image(
+                        painter = painterResource(R.drawable.brand_mark),
+                        contentDescription = null,
+                        modifier = Modifier.size(56.dp),
+                    )
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(stringResource(R.string.title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                        Text(stringResource(R.string.tagline), style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
                 Card { Text(stringResource(R.string.privacy), Modifier.padding(12.dp)) }
 
                 Text(stringResource(R.string.step_of, step, 5), style = MaterialTheme.typography.titleSmall)
@@ -178,8 +166,7 @@ fun LettersApp(data: RefData, flags: FlagIndex, store: SavedLettersStore, initia
                                             RadioButton(selected = isSelected, onClick = null)
                                             Spacer(Modifier.width(8.dp))
                                             Column {
-                                                val savedLabel = if (r.id in savedRepIds) " · ${stringResource(R.string.rep_saved_tag)}" else ""
-                                                Text("${r.name}$savedLabel")
+                                                Text(r.name)
                                                 Text(listOfNotNull(r.role, r.district, r.party).joinToString(" · "), style = MaterialTheme.typography.bodyMedium)
                                             }
                                         }
@@ -209,36 +196,8 @@ fun LettersApp(data: RefData, flags: FlagIndex, store: SavedLettersStore, initia
                             Text(preview.text.substringBefore("\n${preview.sourcesLabel}\n"), Modifier.padding(12.dp)) // sources are listed separately below
                         }
                         if (name.isNotBlank() && rep != null) {
-                            Button(
-                                onClick = {
-                                    buildSavedEntry()?.let { entry ->
-                                        scope.launch {
-                                            savedLetters = withContext(Dispatchers.IO) { store.save(savedLetters, entry) }
-                                            selectedRepId = null
-                                            filter = ""
-                                            step = 3
-                                            scrollState.animateScrollTo(0)
-                                        }
-                                    }
-                                },
-                                modifier = Modifier.fillMaxWidth(),
-                            ) { Text(stringResource(R.string.save_and_another)) }
-
-                            OutlinedButton(
-                                onClick = {
-                                    buildSavedEntry()?.let { entry ->
-                                        scope.launch {
-                                            savedLetters = withContext(Dispatchers.IO) { store.save(savedLetters, entry) }
-                                            copied = "saved"
-                                        }
-                                    }
-                                },
-                                enabled = !isCurrentSaved,
-                                modifier = Modifier.fillMaxWidth(),
-                            ) { Text(stringResource(if (isCurrentSaved) R.string.saved else R.string.save_letter)) }
-
                             OutlinedButton({ clipboard.setText(AnnotatedString(preview.text)); copied = "0" }) { Text(stringResource(R.string.copy)) }
-                            if (copied.isNotEmpty()) Text(stringResource(if (copied == "saved") R.string.saved else R.string.copied), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+                            if (copied.isNotEmpty()) Text(stringResource(R.string.copied), Modifier.semantics { liveRegion = LiveRegionMode.Polite })
 
                             Text(stringResource(R.string.send_single), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
                             Text("${rep.name} · ${rep.role}")
@@ -251,44 +210,22 @@ fun LettersApp(data: RefData, flags: FlagIndex, store: SavedLettersStore, initia
                                 }
                                 else -> Text(stringResource(R.string.no_contact))
                             }
+                            OutlinedButton(
+                                onClick = {
+                                    scope.launch {
+                                        selectedRepId = null
+                                        filter = ""
+                                        step = 3
+                                        scrollState.animateScrollTo(0)
+                                    }
+                                },
+                                modifier = Modifier.fillMaxWidth(),
+                            ) { Text(stringResource(R.string.write_another)) }
+
                             Text(stringResource(R.string.sources), style = MaterialTheme.typography.titleSmall)
                             concern.sources.forEach { s -> TextButton({ ctx.view(s.url) }) { Text(s.label) } }
                         }
                         WizardNav(canBack = true, showNext = false, canNext = false, onBack = { step = 4 }, onNext = {})
-                    }
-                }
-
-                if (savedLetters.isNotEmpty()) {
-                    Card(Modifier.fillMaxWidth()) {
-                        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(stringResource(R.string.saved_letters_title, savedLetters.size), style = MaterialTheme.typography.titleMedium, modifier = Modifier.semantics { heading() })
-                            Text(stringResource(R.string.saved_letters_note), style = MaterialTheme.typography.bodyMedium)
-                            OutlinedButton({
-                                scope.launch { savedLetters = withContext(Dispatchers.IO) { store.clear() } }
-                            }) { Text(stringResource(R.string.clear_all)) }
-
-                            savedLetters.forEach { item ->
-                                HorizontalDivider()
-                                Text(item.rep.name, style = MaterialTheme.typography.titleSmall)
-                                Text("${item.rep.role} · ${item.concernName}", style = MaterialTheme.typography.bodyMedium)
-                                FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                    when {
-                                        item.rep.email != null -> Button({ sendEmail(ctx, item.rep.email, item.letter) { clipboard.setText(AnnotatedString(item.letter.text)) } }) { Text(stringResource(R.string.email_them)) }
-                                        item.rep.contactUrl != null || item.rep.website != null -> Button({ ctx.view((item.rep.contactUrl ?: item.rep.website)!!) }) {
-                                            Text(stringResource(if (item.rep.contactUrl != null) R.string.contact_form else R.string.website))
-                                        }
-                                    }
-                                    OutlinedButton({ clipboard.setText(AnnotatedString(item.letter.text)); copied = item.id }) { Text(stringResource(R.string.copy)) }
-                                    TextButton({
-                                        scope.launch { savedLetters = withContext(Dispatchers.IO) { store.delete(savedLetters, item.id) } }
-                                    }) { Text(stringResource(R.string.delete_letter)) }
-                                }
-                                TextButton({ expandedSavedId = if (expandedSavedId == item.id) null else item.id }) { Text(stringResource(R.string.view_letter)) }
-                                if (expandedSavedId == item.id) {
-                                    Text(item.letter.text, style = MaterialTheme.typography.bodyMedium)
-                                }
-                            }
-                        }
                     }
                 }
 
