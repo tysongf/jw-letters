@@ -1,0 +1,45 @@
+{
+  "note": "Deliberately basic. Placeholders: {name} {region} {country} {in} {gov} {ask}. Paragraph order is fixed in client/src/lib/letter.js. Greeting keys: F, M, N (neutral/unknown gender). All languages need native-speaker review.",
+  "languages": {
+    "en": {
+      "subject": "Jehovah's Witnesses imprisoned for their faith {in}",
+      "greeting": { "F": "Dear {name},", "M": "Dear {name},", "N": "Dear {name}," },
+      "intro": "I am writing as a resident of {region}, {country}, about a matter of religious freedom.",
+      "concern": "I am concerned that Jehovah's Witnesses are being imprisoned for their faith or conscience {in}.",
+      "ask": "I respectfully ask that you raise this matter {gov} and press for action to {ask}.",
+      "thanks": "Thank you for your time and for considering this request. I would welcome a reply.",
+      "closing": "Sincerely,",
+      "sources": "Sources:"
+    },
+    "fr": {
+      "subject": "Témoins de Jéhovah emprisonnés pour leur foi {in}",
+      "greeting": { "F": "Madame {name},", "M": "Monsieur {name},", "N": "Madame, Monsieur," },
+      "intro": "Je vous écris en tant que résident(e) de {region}, {country}, au sujet d'une question de liberté religieuse.",
+      "concern": "Je suis préoccupé(e) par le fait que des Témoins de Jéhovah soient emprisonnés pour leur foi ou leur conscience {in}.",
+      "ask": "Je vous demande respectueusement de soulever cette question {gov} et d'agir pour {ask}.",
+      "thanks": "Je vous remercie du temps que vous consacrerez à cette demande et serais heureux(se) de recevoir une réponse.",
+      "closing": "Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.",
+      "sources": "Sources :"
+    },
+    "de": {
+      "subject": "Wegen ihres Glaubens inhaftierte Zeugen Jehovas {in}",
+      "greeting": { "F": "Sehr geehrte Frau {name},", "M": "Sehr geehrter Herr {name},", "N": "Sehr geehrte Damen und Herren," },
+      "intro": "ich schreibe Ihnen als Einwohner(in) von {region}, {country}, zu einer Frage der Religionsfreiheit.",
+      "concern": "Mich beunruhigt, dass Zeugen Jehovas {in} wegen ihres Glaubens oder ihres Gewissens inhaftiert werden.",
+      "ask": "Ich bitte Sie respektvoll, dieses Anliegen {gov} anzusprechen und darauf hinzuwirken, {ask}.",
+      "thanks": "Vielen Dank für Ihre Zeit und die Prüfung dieses Anliegens. Über eine Antwort würde ich mich freuen.",
+      "closing": "Mit freundlichen Grüßen",
+      "sources": "Quellen:"
+    },
+    "es": {
+      "subject": "Testigos de Jehová encarcelados por su fe {in}",
+      "greeting": { "F": "Estimada señora {name}:", "M": "Estimado señor {name}:", "N": "Estimados señores:" },
+      "intro": "Le escribo como residente de {region}, {country}, en relación con una cuestión de libertad religiosa.",
+      "concern": "Me preocupa que se encarcele a testigos de Jehová por su fe o su conciencia {in}.",
+      "ask": "Le ruego respetuosamente que plantee este asunto {gov} y que impulse medidas para {ask}.",
+      "thanks": "Le agradezco su tiempo y que considere esta petición. Agradecería recibir una respuesta.",
+      "closing": "Atentamente,",
+      "sources": "Fuentes:"
+    }
+  }
+}

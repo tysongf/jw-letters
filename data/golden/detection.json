@@ -1,0 +1,132 @@
+{
+ "note": "Exact outputs of client/src/lib/detect.js.",
+ "cases": [
+  {
+   "input": {
+    "navLanguages": [
+     "fr-CA",
+     "en"
+    ],
+    "timeZone": "Europe/Paris",
+    "supported": [
+     "CA",
+     "US"
+    ]
+   },
+   "output": {
+    "language": "fr",
+    "country": "CA"
+   }
+  },
+  {
+   "input": {
+    "navLanguages": [
+     "ja"
+    ],
+    "timeZone": "America/Vancouver",
+    "supported": [
+     "CA",
+     "US"
+    ]
+   },
+   "output": {
+    "language": "en",
+    "country": "CA"
+   }
+  },
+  {
+   "input": {
+    "navLanguages": [
+     "en"
+    ],
+    "timeZone": "America/Chicago",
+    "supported": [
+     "CA",
+     "US"
+    ]
+   },
+   "output": {
+    "language": "en",
+    "country": "US"
+   }
+  },
+  {
+   "input": {
+    "navLanguages": [
+     "en"
+    ],
+    "timeZone": "Asia/Tokyo",
+    "supported": [
+     "CA",
+     "US"
+    ]
+   },
+   "output": {
+    "language": "en",
+    "country": null
+   }
+  },
+  {
+   "input": {
+    "navLanguages": [
+     "en-AU"
+    ],
+    "timeZone": "Europe/London",
+    "supported": [
+     "AU",
+     "GB"
+    ]
+   },
+   "output": {
+    "language": "en",
+    "country": "AU"
+   }
+  },
+  {
+   "input": {
+    "navLanguages": [
+     "de"
+    ],
+    "timeZone": "Europe/Berlin",
+    "supported": [
+     "DE"
+    ]
+   },
+   "output": {
+    "language": "de",
+    "country": "DE"
+   }
+  },
+  {
+   "input": {
+    "navLanguages": [
+     "es-MX",
+     "es"
+    ],
+    "timeZone": "America/Mexico_City",
+    "supported": [
+     "US"
+    ]
+   },
+   "output": {
+    "language": "es",
+    "country": "US"
+   }
+  },
+  {
+   "input": {
+    "navLanguages": [
+     "pt-BR"
+    ],
+    "timeZone": "America/Toronto",
+    "supported": [
+     "CA"
+    ]
+   },
+   "output": {
+    "language": "en",
+    "country": "CA"
+   }
+  }
+ ]
+}

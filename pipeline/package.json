@@ -1,0 +1,15 @@
+{
+  "name": "@jw-letters/pipeline",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Build pipeline: data/*.json -> SQLite (source of truth) -> static JSON for the web app and a SQLite file for Android.",
+  "scripts": {
+    "seed": "node src/seed.js",
+    "export": "node src/export.js",
+    "test": "node --test src/data.test.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.0.0"
+  }
+}
