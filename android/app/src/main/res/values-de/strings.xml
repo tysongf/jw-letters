@@ -28,7 +28,7 @@
     <string name="optional">optional</string>
     <string name="step5">Ihr Brief</string>
     <string name="preview_for" formatted="true">Vorschau für %1$s</string>
-    <string name="need_name">Dies ist ein Entwurf. Geben Sie Ihren Namen ein und wählen Sie mindestens einen Empfänger, um die [Klammern] zu füllen und PDF, Kopieren und Versand freizuschalten.</string>
+    <string name="need_name">Dies ist ein Entwurf. Geben Sie Ihren Namen ein und wählen Sie einen Empfänger, um die [Klammern] zu füllen und PDF, Kopieren und Versand freizuschalten.</string>
     <string name="pdf">Druckbares PDF herunterladen</string>
     <string name="pdf_open">PDF in neuem Tab öffnen</string>
     <string name="copy">Brieftext kopieren</string>
@@ -49,11 +49,34 @@
     <string name="error">Daten konnten nicht geladen werden. Bitte erneut versuchen.</string>
     <string name="about_title">Über dieses Werkzeug</string>
     <string name="about_independent">Dies ist ein unabhängiges Werkzeug, um gewählten Vertretern zur Gewissens- und Religionsfreiheit zu schreiben. Es wird von keiner Regierung, keiner Partei und keiner Religionsgemeinschaft betrieben und ist mit keiner von ihnen verbunden.</string>
-    <string name="about_privacy">Keine Konten, keine Cookies, keine Analyse. Was Sie eingeben, bleibt in Ihrem Browser und wird nirgendwohin gesendet. Wie bei jeder Website sieht der Server, der diese Dateien ausliefert, Ihre IP-Adresse.</string>
+    <string name="about_privacy">Keine Konten, keine Cookies, keine Analyse. Was Sie eingeben, bleibt in Ihrem Browser und wird nirgendwohin gesendet. Briefe, die Sie speichern, bleiben nur auf diesem Gerät, bis Sie sie löschen. Wie bei jeder Website sieht der Server, der diese Dateien ausliefert, Ihre IP-Adresse.</string>
     <string name="about_facts" formatted="true">Die Fakten in jedem Brief sind darunter belegt und gelten für den Stand %1$s. Die meisten Zahlen zu inhaftierten Personen stammen von den Zeugen Jehovas und sind nur dort unabhängig bestätigt, wo es angegeben ist.</string>
     <string name="ph_recipient">[Empfänger]</string>
     <string name="ph_name">[Ihr Name]</string>
     <string name="ph_region">[Ihre Region]</string>
     <string name="ph_country">[Ihr Land]</string>
     <string name="flag_credits">Nachweise und Lizenzen der Flaggen</string>
+    <string name="back_to_writer">Zurück zum Brief-Assistenten</string>
+    <string name="site_pages">Seiten dieser Website</string>
+    <string name="nav_home">Brief verfassen</string>
+    <string name="privacy_policy">Datenschutzerklärung</string>
+    <string name="terms_of_use">Nutzungsbedingungen</string>
+    <string name="support_faq">Hilfe &amp; FAQ</string>
+    <string name="sources_attributions">Datenquellen &amp; Nachweise</string>
+    <string name="step_of" formatted="true">Schritt %1$s von %2$s</string>
+    <string name="back">Zurück</string>
+    <string name="next">Weiter</string>
+    <string name="choose_one">Wählen Sie eine Person aus</string>
+    <string name="save_letter">Brief lokal speichern</string>
+    <string name="saved">Gespeichert</string>
+    <string name="save_and_another">Speichern und weiteren schreiben</string>
+    <string name="write_another">Weiteren Brief schreiben</string>
+    <string name="saved_letters_title" formatted="true">Gespeicherte Briefe (%1$s)</string>
+    <string name="saved_letters_note">Nur auf diesem Gerät gespeichert, damit Sie sie später kopieren, drucken oder senden können. Nichts wird an einen Server gesendet.</string>
+    <string name="download_all_pdf">Alle als PDF herunterladen</string>
+    <string name="clear_all">Alle löschen</string>
+    <string name="delete_letter">Löschen</string>
+    <string name="view_letter">Brief ansehen</string>
+    <string name="rep_saved_tag">Gespeichert</string>
+    <string name="send_single">An diesen Empfänger senden</string>
 </resources>

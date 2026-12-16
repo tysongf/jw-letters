@@ -21,3 +21,22 @@ test('every locale has exactly the keys of English, with the same placeholders, 
 test('no em dashes anywhere in user-facing copy', () => {
   for (const l of LANGS) assert.doesNotMatch(JSON.stringify(locale(l)), /\u2014/, `${l} contains an em dash`);
 });
+
+test('info pages have fr/de/es translations and no em dashes', async () => {
+  for (const name of ['privacy', 'terms', 'support', 'sources']) {
+    const html = readFileSync(new URL(`../../${name}.html`, import.meta.url), 'utf8');
+    assert.doesNotMatch(html, /\u2014/, `${name}.html contains an em dash`);
+    const mod = (await import(`../pages/${name}.js`)).default;
+    for (const l of ['fr', 'de', 'es']) {
+      const p = mod[l];
+      assert.ok(p, `${name}.${l} missing`);
+      for (const field of ['docTitle', 'title', 'tagline', 'body']) {
+        assert.ok(p[field]?.trim(), `${name}.${l}.${field} empty`);
+        assert.doesNotMatch(p[field], /\u2014/, `${name}.${l}.${field} contains an em dash`);
+      }
+      if (name === 'privacy' || name === 'terms') {
+        assert.ok(p.updated?.trim(), `${name}.${l}.updated empty`);
+      }
+    }
+  }
+});

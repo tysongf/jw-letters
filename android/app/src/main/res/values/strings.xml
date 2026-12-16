@@ -29,7 +29,7 @@
     <string name="optional">optional</string>
     <string name="step5">Your letter</string>
     <string name="preview_for" formatted="true">Preview for %1$s</string>
-    <string name="need_name">This is a draft. Enter your name and choose at least one recipient to fill in the [brackets] and unlock the PDF, copy and send options.</string>
+    <string name="need_name">This is a draft. Enter your name and choose a recipient to fill in the [brackets] and unlock the PDF, copy and send options.</string>
     <string name="pdf">Download printable PDF</string>
     <string name="pdf_open">Open PDF in new tab</string>
     <string name="copy">Copy letter text</string>
@@ -50,11 +50,34 @@
     <string name="error">Could not load data. Please try again.</string>
     <string name="about_title">About this tool</string>
     <string name="about_independent">This is an independent tool for writing to elected representatives about freedom of conscience and religion. It is not run by or affiliated with any government, political party or religious organisation.</string>
-    <string name="about_privacy">No accounts, no cookies, no analytics. What you type stays in your browser and is never sent anywhere. Like any website, your connection reveals your IP address to the host that serves these files.</string>
+    <string name="about_privacy">No accounts, no cookies, no analytics. What you type stays in your browser and is never sent anywhere. Letters you choose to save stay only on this device until you clear them. Like any website, your connection reveals your IP address to the host that serves these files.</string>
     <string name="about_facts" formatted="true">The facts in each letter are cited under it and are current to %1$s. Most counts of people imprisoned are reported by Jehovah\'s Witnesses and independently corroborated only where noted.</string>
     <string name="ph_recipient">[Recipient]</string>
     <string name="ph_name">[Your name]</string>
     <string name="ph_region">[your region]</string>
     <string name="ph_country">[your country]</string>
     <string name="flag_credits">Flag credits and licences</string>
+    <string name="back_to_writer">Back to letter writer</string>
+    <string name="site_pages">Site pages</string>
+    <string name="nav_home">Letter writer</string>
+    <string name="privacy_policy">Privacy Policy</string>
+    <string name="terms_of_use">Terms of Use</string>
+    <string name="support_faq">Support &amp; FAQ</string>
+    <string name="sources_attributions">Data Sources &amp; Attributions</string>
+    <string name="step_of" formatted="true">Step %1$s of %2$s</string>
+    <string name="back">Back</string>
+    <string name="next">Next</string>
+    <string name="choose_one">Choose one representative</string>
+    <string name="save_letter">Save letter locally</string>
+    <string name="saved">Saved</string>
+    <string name="save_and_another">Save and write another</string>
+    <string name="write_another">Write another letter</string>
+    <string name="saved_letters_title" formatted="true">Saved letters (%1$s)</string>
+    <string name="saved_letters_note">Saved only on this device so you can copy, print or send them later. Nothing is sent to any server.</string>
+    <string name="download_all_pdf">Download all as PDF</string>
+    <string name="clear_all">Clear all</string>
+    <string name="delete_letter">Delete</string>
+    <string name="view_letter">View letter</string>
+    <string name="rep_saved_tag">Saved</string>
+    <string name="send_single">Send to this recipient</string>
 </resources>

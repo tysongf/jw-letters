@@ -17,7 +17,11 @@ class RefData private constructor(private val db: SQLiteDatabase) : AutoCloseabl
     private val json = Json { ignoreUnknownKeys = true }
 
     fun countries(): List<Country> = db.rawQuery("SELECT code, generated_at, sources_json FROM countries ORDER BY code", null).use { c ->
-        buildList { while (c.moveToNext()) add(Country(c.getString(0), c.getString(1), c.getString(2))) }
+        buildList {
+            while (c.moveToNext()) add(
+                Country(c.getString(0), c.getString(1), json.decodeFromString<List<DataSource>>(c.getString(2))),
+            )
+        }
     }
 
     fun regions(country: String): List<Region> = db.rawQuery(

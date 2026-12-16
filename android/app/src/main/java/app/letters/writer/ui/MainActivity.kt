@@ -9,14 +9,20 @@ import android.os.LocaleList
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.*
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.material3.*
 import app.letters.writer.data.FlagIndex
 import app.letters.writer.data.RefData
+import app.letters.writer.data.SavedLettersStore
+import app.letters.writer.domain.SavedLetter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.util.Locale
+
+private data class AppStateData(val data: RefData, val flags: FlagIndex, val store: SavedLettersStore, val saved: List<SavedLetter>)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,12 +30,27 @@ class MainActivity : ComponentActivity() {
         // The letter holds the user's name and contact details: keep it out of screenshots and the recent-apps preview.
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         setContent {
-            MaterialTheme {
+            val colors = if (isSystemInDarkTheme()) {
+                darkColorScheme(
+                    primary = Color(0xFF6BA6E8),
+                    onPrimary = Color(0xFF002D5A),
+                    secondary = Color(0xFF8EC5FC),
+                )
+            } else {
+                lightColorScheme(
+                    primary = Color(0xFF1F5FA8),
+                    onPrimary = Color.White,
+                )
+            }
+            MaterialTheme(colorScheme = colors) {
                 val ctx = LocalContext.current
-                val loaded by produceState<Pair<RefData, FlagIndex>?>(null) {
-                    value = withContext(Dispatchers.IO) { RefData.open(ctx) to FlagIndex.load(ctx) }
+                val loaded by produceState<AppStateData?>(null) {
+                    value = withContext(Dispatchers.IO) {
+                        val store = SavedLettersStore(ctx)
+                        AppStateData(RefData.open(ctx), FlagIndex.load(ctx), store, store.load())
+                    }
                 }
-                loaded?.let { (data, flags) -> LettersApp(data, flags) }
+                loaded?.let { state -> LettersApp(state.data, state.flags, state.store, state.saved) }
             }
         }
     }

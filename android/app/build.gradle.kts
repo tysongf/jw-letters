@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -6,25 +8,52 @@ plugins {
 }
 
 val repoRoot = rootProject.projectDir.parentFile
+val keystoreFile = rootProject.file("keystore.properties")
+val keystoreProps = Properties().apply {
+    if (keystoreFile.exists()) keystoreFile.inputStream().use(::load)
+}
+fun signingValue(propKey: String, envKey: String): String? =
+    keystoreProps.getProperty(propKey)?.takeIf { it.isNotBlank() } ?: System.getenv(envKey)?.takeIf { it.isNotBlank() }
+
+val releaseStorePath = signingValue("storeFile", "KEYSTORE_PATH")
+val releaseStorePassword = signingValue("storePassword", "KEYSTORE_PASSWORD")
+val releaseKeyAlias = signingValue("keyAlias", "KEY_ALIAS")
+val releaseKeyPassword = signingValue("keyPassword", "KEY_PASSWORD")
+val hasReleaseSigning = releaseStorePath != null && releaseStorePassword != null && releaseKeyAlias != null && releaseKeyPassword != null
 
 android {
     namespace = "app.letters.writer"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "app.letters.writer"
+        applicationId = "com.jwletters.app"
         minSdk = 24
         targetSdk = 35
         versionCode = 1
         versionName = "0.1.0"
-        // Link the tool's public web address here once it exists. Blank hides the "share this tool" button.
-        buildConfigField("String", "SHARE_URL", "\"${providers.gradleProperty("shareUrl").getOrElse("")}\"")
+        buildConfigField("String", "SITE_URL", "\"https://jwletters.com\"")
+        // Blank disables the "share this tool" button; defaults to the public site.
+        buildConfigField("String", "SHARE_URL", "\"${providers.gradleProperty("shareUrl").getOrElse("https://jwletters.com")}\"")
+    }
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = rootProject.file(releaseStorePath!!)
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
     }
     buildFeatures { compose = true; buildConfig = true }
     compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
     kotlinOptions { jvmTarget = "17" }
     buildTypes {
-        release { isMinifyEnabled = true; proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro") }
+        release {
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (hasReleaseSigning) signingConfig = signingConfigs.getByName("release")
+        }
     }
     sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/assets"))
     packaging { resources.excludes += "/META-INF/{AL2.0,LGPL2.1}" }

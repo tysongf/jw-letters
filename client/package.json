@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "test": "node --test src/lib/letter.test.js src/lib/golden.test.js src/lib/i18n.test.js",
+    "test": "node --test src/lib/letter.test.js src/lib/golden.test.js src/lib/i18n.test.js src/lib/storage.test.js",
     "golden": "node scripts/golden.mjs"
   },
   "dependencies": {

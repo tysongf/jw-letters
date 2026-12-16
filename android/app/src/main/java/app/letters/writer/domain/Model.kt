@@ -36,7 +36,9 @@ data class LangTemplate(
 
 @Serializable data class Templates(val languages: Map<String, LangTemplate>)
 
-data class Country(val code: String, val generatedAt: String, val sourcesJson: String)
+@Serializable data class DataSource(val name: String, val url: String, val licence: String)
+
+data class Country(val code: String, val generatedAt: String, val sources: List<DataSource>)
 data class Region(val code: String, val name: String, val kind: String)
 
 data class Rep(
@@ -51,7 +53,31 @@ data class RepForLetter(
     val category: String? = null, val level: String? = null,
 )
 
+@Serializable
 data class Letter(
     val subject: String, val greeting: String, val paragraphs: List<String>, val closing: String,
     val signature: List<String>, val sources: List<Source>, val sourcesLabel: String, val text: String,
+)
+
+@Serializable
+data class SavedRep(
+    val id: String,
+    val name: String,
+    val role: String,
+    val body: String,
+    val email: String? = null,
+    val website: String? = null,
+    val contactUrl: String? = null,
+)
+
+@Serializable
+data class SavedLetter(
+    val id: String,
+    val savedAt: Long,
+    val lang: String,
+    val country: String,
+    val concernCode: String,
+    val concernName: String,
+    val rep: SavedRep,
+    val letter: Letter,
 )

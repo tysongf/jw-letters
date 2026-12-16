@@ -28,7 +28,7 @@
     <string name="optional">opcional</string>
     <string name="step5">Su carta</string>
     <string name="preview_for" formatted="true">Vista previa para %1$s</string>
-    <string name="need_name">Este es un borrador. Escriba su nombre y elija al menos un destinatario para completar los [corchetes] y habilitar el PDF, la copia y el envío.</string>
+    <string name="need_name">Este es un borrador. Escriba su nombre y elija un destinatario para completar los [corchetes] y habilitar el PDF, la copia y el envío.</string>
     <string name="pdf">Descargar PDF imprimible</string>
     <string name="pdf_open">Abrir el PDF en una pestaña nueva</string>
     <string name="copy">Copiar el texto de la carta</string>
@@ -49,11 +49,34 @@
     <string name="error">No se pudieron cargar los datos. Inténtelo de nuevo.</string>
     <string name="about_title">Acerca de esta herramienta</string>
     <string name="about_independent">Es una herramienta independiente para escribir a representantes electos sobre la libertad de conciencia y de religión. No la gestiona ni está afiliada a ningún gobierno, partido político ni organización religiosa.</string>
-    <string name="about_privacy">Sin cuentas, sin cookies, sin analíticas. Lo que escribe se queda en su navegador y no se envía a ninguna parte. Como en cualquier sitio web, su conexión revela su dirección IP al servidor que entrega estos archivos.</string>
+    <string name="about_privacy">Sin cuentas, sin cookies, sin analíticas. Lo que escribe se queda en su navegador y no se envía a ninguna parte. Las cartas que decida guardar permanecen solo en este dispositivo hasta que las borre. Como en cualquier sitio web, su conexión revela su dirección IP al servidor que entrega estos archivos.</string>
     <string name="about_facts" formatted="true">Los hechos de cada carta se citan debajo y están actualizados a %1$s. La mayoría de las cifras de personas encarceladas las comunican los testigos de Jehová y solo se corroboran de forma independiente donde se indica.</string>
     <string name="ph_recipient">[Destinatario]</string>
     <string name="ph_name">[Su nombre]</string>
     <string name="ph_region">[su región]</string>
     <string name="ph_country">[su país]</string>
     <string name="flag_credits">Créditos y licencias de las banderas</string>
+    <string name="back_to_writer">Volver al redactor de cartas</string>
+    <string name="site_pages">Páginas del sitio</string>
+    <string name="nav_home">Redactar carta</string>
+    <string name="privacy_policy">Política de privacidad</string>
+    <string name="terms_of_use">Términos de uso</string>
+    <string name="support_faq">Ayuda y preguntas frecuentes</string>
+    <string name="sources_attributions">Fuentes de datos y atribuciones</string>
+    <string name="step_of" formatted="true">Paso %1$s de %2$s</string>
+    <string name="back">Atrás</string>
+    <string name="next">Siguiente</string>
+    <string name="choose_one">Elija un representante</string>
+    <string name="save_letter">Guardar carta localmente</string>
+    <string name="saved">Guardada</string>
+    <string name="save_and_another">Guardar y escribir otra</string>
+    <string name="write_another">Escribir otra carta</string>
+    <string name="saved_letters_title" formatted="true">Cartas guardadas (%1$s)</string>
+    <string name="saved_letters_note">Guardadas solo en este dispositivo para copiarlas, imprimirlas o enviarlas después. Nada se envía a ningún servidor.</string>
+    <string name="download_all_pdf">Descargar todas en PDF</string>
+    <string name="clear_all">Borrar todo</string>
+    <string name="delete_letter">Eliminar</string>
+    <string name="view_letter">Ver carta</string>
+    <string name="rep_saved_tag">Guardada</string>
+    <string name="send_single">Enviar a este destinatario</string>
 </resources>

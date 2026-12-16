@@ -20,7 +20,8 @@
     "data:validate": "node data/scripts/validate.mjs data/reps/*.json",
     "i18n:export": "node scripts/i18n-export.mjs",
     "flags:build": "node data/scripts/build-flags.mjs",
-    "android:strings": "node scripts/android-strings.mjs"
+    "android:strings": "node scripts/android-strings.mjs",
+    "deploy": "bash scripts/deploy.sh"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%231f5fa8%27/%3E%3Cpath d=%27M8 10h16v12H8z M8 10l8 7 8-7%27 fill=%27none%27 stroke=%27white%27 stroke-width=%272%27/%3E%3C/svg%3E" />
+    <title>Privacy Policy - Letters for Religious Freedom</title>
+    <meta name="description" content="Privacy Policy for the Letters Android app and the Letters for Religious Freedom website." />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body data-page="privacy">
+    <main>
+      <div class="topbar">
+        <a class="backlink" href="./" data-page-link="home">&larr; Back to letter writer</a>
+        <div class="langbar">
+          <label for="lang">Language</label>
+          <div class="selwrap withflag">
+            <img class="flag" id="lang-flag" src="" alt="" hidden />
+            <select id="lang">
+              <option value="en">English</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+              <option value="es">Español</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <header>
+        <h1 id="page-title">Privacy Policy</h1>
+        <p class="tagline" id="page-tagline">Applies to the Letters Android app (com.jwletters.app) and the Letters for Religious Freedom website.</p>
+        <p class="meta-date" id="page-updated">Last updated: December 16, 2026</p>
+      </header>
+
+      <div id="page-body">
+        <section class="card">
+          <h2>Summary</h2>
+          <p class="callout">Neither the <strong>Letters</strong> Android app nor the <strong>Letters for Religious Freedom</strong> website collects, stores, transmits, sells, or shares any personal data.</p>
+          <p>Witnesses in some countries face real risks, so both tools are built from the ground up to hold nothing about the people who use them.</p>
+        </section>
+
+        <section class="card">
+          <h2>1. The Letters Android app</h2>
+          <p>The Android app (<strong>Letters</strong>, package ID <code>com.jwletters.app</code>) operates entirely offline on your device:</p>
+          <ul>
+            <li><strong>No internet permission:</strong> The app does not declare the <code>INTERNET</code> permission in its Android manifest and cannot send or receive data over a network.</li>
+            <li><strong>No analytics or third-party tracking:</strong> There are no analytics SDKs, advertising identifiers, or crash-reporting libraries.</li>
+            <li><strong>Optional local saving of letters:</strong> Unsaved inputs exist only in memory while the app is open and are discarded when you close it. If you choose to tap "Save letter locally" or "Save and write another", those saved letters are stored solely in a private file inside the app's no-backup directory (<code>noBackupFilesDir</code>) so you can return to them later. They are never sent anywhere, and you can delete individual letters or tap "Clear all" at any time.</li>
+            <li><strong>Backups and screen protection:</strong> Android cloud backups and device-to-device data transfers are disabled (<code>allowBackup="false"</code> and data extraction exclusions). The app enables <code>FLAG_SECURE</code> to prevent screenshots and keep your details out of recent-apps previews.</li>
+            <li><strong>Bundled reference data:</strong> Public directories of representatives, letter templates, country facts, and flag images are packaged read-only inside the app (copied once to a no-backup directory solely to read the reference database).</li>
+            <li><strong>Local language and country suggestion:</strong> Your device's language list and time zone are checked locally on your device to suggest a language and country. Your region is never guessed, and nothing leaves the device.</li>
+          </ul>
+          <p>For Google Play Data Safety, this app collects no data and shares no data with third parties.</p>
+        </section>
+
+        <section class="card">
+          <h2>2. The website</h2>
+          <p>The companion website is a static site with no application server at runtime:</p>
+          <ul>
+            <li><strong>No accounts or cookies, optional local saving:</strong> We do not create accounts or set cookies. Unsaved inputs stay in memory only. If you choose to save a letter locally for later, it is written only to your browser's <code>localStorage</code> on this device so you can copy, print, or send it later. You can delete any saved letter or clear all saved letters at any time.</li>
+            <li><strong>No trackers or third-party requests:</strong> A strict Content Security Policy restricts scripts, styles, and connections to this origin only, and a <code>no-referrer</code> policy prevents sending referrer headers.</li>
+            <li><strong>Client-side letter and PDF generation:</strong> Everything you type and every letter or PDF you generate stays inside your browser tab.</li>
+            <li><strong>Local language and country suggestion:</strong> Browser language settings and time zone are inspected locally in your browser without IP geolocation.</li>
+            <li><strong>Web server connections:</strong> Like any website, requesting the static HTML, data, and flag files reveals your IP address to the server or hosting provider delivering those files. The site is designed to be hosted over TLS with access logs turned off.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>3. Actions you choose to take</h2>
+          <p>When you finish drafting a letter, any external action happens only when you tap or click a button:</p>
+          <ul>
+            <li><strong>Email app:</strong> Choosing "Open in email app" opens your device's mail app via a <code>mailto:</code> action with the recipient, subject, and letter pre-filled. Nothing is sent until you send it from your mail app.</li>
+            <li><strong>Contact forms, websites, and sources:</strong> Opening a representative's contact form, official website, or factual source launches your web browser. Those external sites operate under their own privacy policies.</li>
+            <li><strong>Clipboard:</strong> Copying a letter places its text on your device clipboard.</li>
+            <li><strong>Sharing:</strong> Using "Share" opens your system share sheet (or the chosen social link on the web) with a link and short description of the tool only. It never includes your letter or personal details.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>4. Data retention, deletion, and children</h2>
+          <ul>
+            <li><strong>No server storage and full local control:</strong> Because we do not create user accounts or collect or transmit personal information, no personal data is held on any server. Any letters you choose to save remain strictly on your own device and can be deleted individually or all at once using "Clear all" (or by uninstalling the app / clearing browser site data).</li>
+            <li><strong>Children's privacy:</strong> Because neither the app nor the website collects personal information from anyone, we do not knowingly collect personal information from children.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h2>5. Changes and contact</h2>
+          <p>If this privacy policy changes, the updated version and date will be published on this page.</p>
+          <p>If you have questions about privacy or want to inspect the source code, visit the <a href="support.html" data-page-link="support">Support &amp; FAQ</a> page, review the project on <a href="https://github.com/tysongf/jw-letters" target="_blank" rel="noopener noreferrer">GitHub</a>, or use the developer contact email shown on the Google Play Store listing.</p>
+        </section>
+      </div>
+
+      <footer class="card about">
+        <p id="footer-note">Independent tool for writing to elected representatives about freedom of conscience and religion.</p>
+        <nav class="footnav" aria-label="Site pages">
+          <a href="./" data-page-link="home">Letter writer</a>
+          <a href="privacy.html" data-page-link="privacy" aria-current="page">Privacy Policy</a>
+          <a href="terms.html" data-page-link="terms">Terms of Use</a>
+          <a href="support.html" data-page-link="support">Support &amp; FAQ</a>
+          <a href="sources.html" data-page-link="sources">Data Sources &amp; Attributions</a>
+        </nav>
+      </footer>
+    </main>
+    <script type="module" src="/src/page.js"></script>
+  </body>
+</html>
+
