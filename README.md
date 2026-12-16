@@ -74,3 +74,7 @@ scripts/i18n-export.mjs    writes dist/i18n-review.csv for native-speaker review
 - Very long `mailto:` links can be truncated by some desktop email clients; copy-to-clipboard is the fallback.
 - Regions are coarse (a Canadian province, a US state). Representatives within the region are chosen by the user from a searchable list. Postal-code lookup is a natural next step.
 - Letters are intentionally basic (as scoped). Efficacy work goes in `data/letter-templates.json` and `data/concerns.json`.
+
+## Icons and flags
+
+Icons are inline SVG (`client/src/components/Icon.vue`), decorative and always paired with text. Country and language options carry a flag emoji before the name; the name is always there too, so nothing depends on the flag rendering (Windows shows letters instead of emoji flags).

@@ -1,5 +1,7 @@
 # Building the native Android app on the same data
 
+A Kotlin + Compose scaffold lives in [`/android`](../android/README.md) and implements the contract below.
+
 The web app and the Android app consume one versioned artifact, built by `npm run build:data`:
 
 | File | Purpose |

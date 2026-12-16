@@ -1,0 +1,101 @@
+# Flag attribution
+
+Country flags and the Scottish, Welsh and Northern Irish flags: [flag-icons](https://github.com/lipis/flag-icons) (MIT).
+
+Regional flags are from Wikimedia Commons. Each file's licence was read from Commons when this folder was generated.
+Public-domain files need no attribution; the rest are credited below.
+
+| Flag | Licence | Source |
+|---|---|---|
+| AU-ACT | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_the_Australian_Capital_Territory.svg |
+| AU-NSW | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_New_South_Wales.svg |
+| AU-NT | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_the_Northern_Territory.svg |
+| AU-QLD | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Queensland.svg |
+| AU-SA | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_South_Australia.svg |
+| AU-TAS | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Tasmania.svg |
+| AU-VIC | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Victoria_(Australia).svg |
+| AU-WA | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Western_Australia.svg |
+| CA-AB | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Alberta.svg |
+| CA-BC | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_British_Columbia.svg |
+| CA-MB | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Manitoba.svg |
+| CA-NB | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_New_Brunswick.svg |
+| CA-NL | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Newfoundland_and_Labrador.svg |
+| CA-NS | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Nova_Scotia.svg |
+| CA-NT | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_the_Northwest_Territories.svg |
+| CA-NU | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Nunavut.svg |
+| CA-ON | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Ontario.svg |
+| CA-PE | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Prince_Edward_Island.svg |
+| CA-QC | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Quebec.svg |
+| CA-SK | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Saskatchewan.svg |
+| CA-YT | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Yukon.svg |
+| DE-BB | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Brandenburg.svg |
+| DE-BE | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Berlin.svg |
+| DE-BW | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Baden-W%C3%BCrttemberg.svg |
+| DE-BY | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Bavaria_(striped).svg |
+| DE-HB | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Bremen.svg |
+| DE-HE | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Hesse.svg |
+| DE-HH | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Hamburg.svg |
+| DE-MV | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Mecklenburg-Western_Pomerania.svg |
+| DE-NI | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Lower_Saxony.svg |
+| DE-NW | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_North_Rhine-Westphalia.svg |
+| DE-RP | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Rhineland-Palatinate.svg |
+| DE-SH | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Schleswig-Holstein.svg |
+| DE-SL | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Saarland.svg |
+| DE-SN | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Saxony.svg |
+| DE-ST | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Saxony-Anhalt.svg |
+| DE-TH | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Thuringia.svg |
+| US-AK | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Alaska.svg |
+| US-AL | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Alabama.svg |
+| US-AR | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Arkansas.svg |
+| US-AS | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_American_Samoa.svg |
+| US-AZ | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Arizona.svg |
+| US-CA | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_California.svg |
+| US-CO | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Colorado.svg |
+| US-CT | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Connecticut.svg |
+| US-DC | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Washington,_D.C.svg |
+| US-DE | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Delaware.svg |
+| US-FL | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Florida.svg |
+| US-GA | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Georgia.svg |
+| US-GU | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Guam.svg |
+| US-HI | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Hawaii.svg |
+| US-IA | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Iowa.svg |
+| US-ID | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Idaho.svg |
+| US-IL | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Illinois.svg |
+| US-IN | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Indiana.svg |
+| US-KS | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Kansas.svg |
+| US-KY | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Kentucky.svg |
+| US-LA | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Louisiana.svg |
+| US-MA | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Massachusetts.svg |
+| US-MD | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Maryland.svg |
+| US-ME | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Maine.svg |
+| US-MI | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Michigan.svg |
+| US-MN | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Minnesota.svg |
+| US-MO | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Missouri.svg |
+| US-MP | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_the_Northern_Mariana_Islands.svg |
+| US-MT | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Montana.svg |
+| US-NC | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_North_Carolina.svg |
+| US-ND | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_North_Dakota.svg |
+| US-NE | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Nebraska.svg |
+| US-NH | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_New_Hampshire.svg |
+| US-NJ | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_New_Jersey.svg |
+| US-NM | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_New_Mexico.svg |
+| US-NV | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Nevada.svg |
+| US-NY | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_New_York.svg |
+| US-OH | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Ohio.svg |
+| US-OK | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Oklahoma.svg |
+| US-OR | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Oregon.svg |
+| US-PA | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Pennsylvania.svg |
+| US-PR | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Puerto_Rico.svg |
+| US-RI | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Rhode_Island.svg |
+| US-SC | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_South_Carolina.svg |
+| US-SD | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_South_Dakota.svg |
+| US-TN | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Tennessee.svg |
+| US-TX | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Texas.svg |
+| US-UT | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Utah.svg |
+| US-VA | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Virginia.svg |
+| US-VI | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_Virgin_Islands.svg |
+| US-VT | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Vermont.svg |
+| US-WA | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Washington.svg |
+| US-WI | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Wisconsin.svg |
+| US-WV | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_West_Virginia.svg |
+| US-WY | Public domain | https://commons.wikimedia.org/wiki/File:Flag_of_Wyoming.svg |

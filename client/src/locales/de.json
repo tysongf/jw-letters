@@ -26,7 +26,7 @@
   "optional": "optional",
   "step5": "Ihr Brief",
   "previewFor": "Vorschau für {name}",
-  "needName": "Geben Sie Ihren Namen ein und wählen Sie mindestens einen Empfänger, um Ihren Brief zu erstellen.",
+  "needName": "Dies ist ein Entwurf. Geben Sie Ihren Namen ein und wählen Sie mindestens einen Empfänger, um die [Klammern] zu füllen und PDF, Kopieren und Versand freizuschalten.",
   "pdf": "Druckbares PDF herunterladen",
   "pdfOpen": "PDF in neuem Tab öffnen",
   "copy": "Brieftext kopieren",
@@ -48,5 +48,10 @@
   "aboutTitle": "Über dieses Werkzeug",
   "aboutIndependent": "Dies ist ein unabhängiges Werkzeug, um gewählten Vertretern zur Gewissens- und Religionsfreiheit zu schreiben. Es wird von keiner Regierung, keiner Partei und keiner Religionsgemeinschaft betrieben und ist mit keiner von ihnen verbunden.",
   "aboutPrivacy": "Keine Konten, keine Cookies, keine Analyse. Was Sie eingeben, bleibt in Ihrem Browser und wird nirgendwohin gesendet. Wie bei jeder Website sieht der Server, der diese Dateien ausliefert, Ihre IP-Adresse.",
-  "aboutFacts": "Die Fakten in jedem Brief sind darunter belegt und gelten für den Stand {date}. Die meisten Zahlen zu inhaftierten Personen stammen von den Zeugen Jehovas und sind nur dort unabhängig bestätigt, wo es angegeben ist."
+  "aboutFacts": "Die Fakten in jedem Brief sind darunter belegt und gelten für den Stand {date}. Die meisten Zahlen zu inhaftierten Personen stammen von den Zeugen Jehovas und sind nur dort unabhängig bestätigt, wo es angegeben ist.",
+  "phRecipient": "[Empfänger]",
+  "phName": "[Ihr Name]",
+  "phRegion": "[Ihre Region]",
+  "phCountry": "[Ihr Land]",
+  "flagCredits": "Nachweise und Lizenzen der Flaggen"
 }

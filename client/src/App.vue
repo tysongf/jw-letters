@@ -4,11 +4,28 @@ import { useI18n } from 'vue-i18n';
 import { api } from './lib/api.js';
 import { LANGS, buildLetter, mailtoUrl } from './lib/letter.js';
 import { detectCountry } from './lib/detect.js';
+import Icon from './components/Icon.vue';
+import FlagSelect from './components/FlagSelect.vue';
 import { shareTargets, nativeShare, copyText } from './lib/share.js';
 
 const { t, locale } = useI18n();
 
+const KIND_ICON = { executive: 'landmark', national: 'flag', regional: 'pin' };
 const LANG_NAMES = { en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español' };
+// Flat SVG flags live in public/flags (built by `npm run flags:build`); index.json says which exist.
+// Language flags are a convention, not a claim: the language name is always written out.
+const LANG_FLAG = { en: 'GB', fr: 'FR', de: 'DE', es: 'ES' };
+const BASE = import.meta.env.BASE_URL;
+const flagIndex = ref({ countries: [], regions: {} });
+const flagUrl = (cc, rg) => {
+  if (!rg) return flagIndex.value.countries.includes(cc) ? `${import.meta.env.BASE_URL}flags/${cc}.svg` : '';
+  const file = flagIndex.value.regions[cc]?.find((f) => f.slice(0, f.lastIndexOf('.')) === rg);
+  return file ? `${import.meta.env.BASE_URL}flags/${cc}/${file}` : '';
+};
+const langFlag = computed(() => flagUrl(LANG_FLAG[lang.value]));
+const countryFlag = computed(() => flagUrl(country.value));
+const regionFlag = computed(() => flagUrl(country.value, region.value));
+const concernFlag = computed(() => flagUrl(concernCode.value));
 
 const loading = ref(true);
 const error = ref(false);
@@ -40,6 +57,7 @@ const concern = computed(() => concerns.value.find((c) => c.code === concernCode
 const dataDate = computed(() => countries.value.find((c) => c.code === country.value)?.generatedAt?.slice(0, 10) ?? '');
 
 onMounted(async () => {
+  fetch(`${import.meta.env.BASE_URL}flags/index.json`, { credentials: 'omit' }).then((x) => x.json()).then((x) => { flagIndex.value = x; }).catch(() => {});
   try {
     const [cs, ct] = await Promise.all([api.countries(), api.content()]);
     countries.value = cs;
@@ -79,16 +97,17 @@ function toggle(id) {
 const selectedReps = computed(() => reps.value.filter((r) => selected.value.has(r.id)));
 const ready = computed(() => sender.value.name.trim() && selectedReps.value.length && concern.value);
 
-const letters = computed(() => {
-  if (!ready.value) return [];
-  return selectedReps.value.map((rep) => ({
-    rep,
-    letter: buildLetter({
-      templates: content.value.templates, concern: concern.value, lang: lang.value, rep,
-      sender: sender.value, regionName: regionName.value, countryName: countryName(country.value),
-    }),
-  }));
+// Until the sender has filled things in, the letter is shown with [bracketed placeholders].
+const placeholderRep = computed(() => ({ id: '_ph', name: t('phRecipient'), familyName: t('phRecipient'), gender: 'N' }));
+const make = (rep, senderInfo) => buildLetter({
+  templates: content.value.templates, concern: concern.value, lang: lang.value, rep, sender: senderInfo,
+  regionName: regionName.value || t('phRegion'), countryName: country.value ? countryName(country.value) : t('phCountry'),
 });
+const generated = computed(() => (ready.value ? selectedReps.value.map((rep) => ({ rep, letter: make(rep, sender.value) })) : []));
+const previewBase = computed(() => (!content.value || !concern.value ? null : generated.value[0]?.letter
+  ?? make(selectedReps.value[0] ?? placeholderRep.value, { ...sender.value, name: sender.value.name.trim() || t('phName') })));
+const letters = generated;
+const preview = previewBase;
 
 async function makePdf() {
   const { buildPdf } = await import('./lib/pdf.js'); // loaded on demand to keep first paint small
@@ -115,61 +134,69 @@ const mailto = (item) => mailtoUrl(item.rep.email, item.letter.subject, item.let
 
 <template>
   <main>
+    <div class="langbar">
+      <label for="lang"><Icon name="globe" />{{ t('language') }}</label>
+      <FlagSelect :flag="langFlag">
+        <select id="lang" v-model="lang">
+          <option v-for="l in LANGS" :key="l" :value="l">{{ LANG_NAMES[l] }}</option>
+        </select>
+      </FlagSelect>
+    </div>
     <header>
       <h1>{{ t('title') }}</h1>
       <p class="tagline">{{ t('tagline') }}</p>
-      <p class="privacy">{{ t('privacy') }}</p>
+      <p class="privacy"><Icon name="lock" /><span>{{ t('privacy') }}</span></p>
     </header>
 
     <p v-if="loading">{{ t('loading') }}</p>
-    <p v-else-if="error" role="alert" class="warn">{{ t('error') }}</p>
+    <p v-else-if="error" role="alert" class="warn"><Icon name="warn" />{{ t('error') }}</p>
 
     <template v-else>
       <section class="card">
-        <h2>1. {{ t('step1') }}</h2>
+        <h2><Icon name="pin" />1. {{ t('step1') }}</h2>
         <div class="row">
           <div>
-            <label for="lang">{{ t('language') }}</label>
-            <select id="lang" v-model="lang">
-              <option v-for="l in LANGS" :key="l" :value="l">{{ LANG_NAMES[l] }}</option>
-            </select>
-          </div>
-          <div>
             <label for="country">{{ t('country') }}</label>
-            <select id="country" v-model="country">
-              <option value="" disabled>{{ t('choose') }}</option>
-              <option v-for="c in countryOptions" :key="c.code" :value="c.code">{{ c.name }}</option>
-            </select>
+            <FlagSelect :flag="countryFlag">
+              <select id="country" v-model="country">
+                <option value="" disabled>{{ t('choose') }}</option>
+                <option v-for="c in countryOptions" :key="c.code" :value="c.code">{{ c.name }}</option>
+              </select>
+            </FlagSelect>
           </div>
           <div>
             <label for="region">{{ t('region') }}</label>
-            <select id="region" v-model="region" :disabled="!regions.length">
-              <option value="" disabled>{{ t('choose') }}</option>
-              <option v-for="r in regions" :key="r.code" :value="r.code">{{ r.name }}</option>
-            </select>
+            <FlagSelect :flag="regionFlag">
+              <select id="region" v-model="region" :disabled="!regions.length">
+                <option value="" disabled>{{ t('choose') }}</option>
+                <option v-for="r in regions" :key="r.code" :value="r.code">{{ r.name }}</option>
+              </select>
+            </FlagSelect>
           </div>
         </div>
-        <p v-if="detected" class="note">{{ t('detected') }}</p>
+        <p v-if="detected" class="note"><Icon name="info" />{{ t('detected') }}</p>
       </section>
 
       <section class="card">
-        <h2>2. {{ t('step2') }}</h2>
+        <h2><Icon name="doc" />2. {{ t('step2') }}</h2>
         <label for="concern">{{ t('concern') }}</label>
-        <select id="concern" v-model="concernCode">
-          <option v-for="c in concerns" :key="c.code" :value="c.code">{{ c.name[lang] }}</option>
-        </select>
-        <p class="note">{{ t('asOf', { date: content.concerns.asOf }) }}</p>
+        <FlagSelect :flag="concernFlag" :fallback-icon="concernFlag ? '' : 'pin'">
+          <select id="concern" v-model="concernCode">
+            <option v-for="c in concerns" :key="c.code" :value="c.code">{{ c.name[lang] }}</option>
+          </select>
+        </FlagSelect>
+        <p class="note"><Icon name="info" />{{ t('asOf', { date: content.concerns.asOf }) }}</p>
       </section>
 
       <section class="card" v-if="region">
-        <h2>3. {{ t('step3') }}</h2>
+        <h2><Icon name="users" />3. {{ t('step3') }}</h2>
         <label for="filter" class="sr">{{ t('filter') }}</label>
         <input id="filter" type="text" v-model="filter" :placeholder="t('filter')" autocomplete="off" />
-        <p class="note" role="status" aria-live="polite">{{ t('selected', { n: selected.size }) }}</p>
+        <p class="note" role="status" aria-live="polite"><Icon name="check" />{{ t('selected', { n: selected.size }) }}</p>
         <div class="replist" role="group" :aria-label="t('step3')">
           <p v-if="!groups.length" class="note" style="padding:10px">{{ t('noReps') }}</p>
           <template v-for="g in groups" :key="g.key">
-            <h3>{{ t(g.key) }}</h3>
+            <h3><Icon :name="KIND_ICON[g.key]" />{{ t(g.key) }}</h3>
             <label v-for="r in g.items" :key="r.id" class="rep">
               <input type="checkbox" :checked="selected.has(r.id)" @change="toggle(r.id)" />
               <span>
@@ -179,11 +206,11 @@ const mailto = (item) => mailtoUrl(item.rep.email, item.letter.subject, item.let
             </label>
           </template>
         </div>
-        <p class="note">{{ t('dataNote', { date: dataDate }) }}</p>
+        <p class="note"><Icon name="info" />{{ t('dataNote', { date: dataDate }) }}</p>
       </section>
 
       <section class="card" v-if="region">
-        <h2>4. {{ t('step4') }}</h2>
+        <h2><Icon name="user" />4. {{ t('step4') }}</h2>
         <div class="row">
           <div>
             <label for="name">{{ t('name') }} <small>({{ t('required') }})</small></label>
@@ -200,62 +227,66 @@ const mailto = (item) => mailtoUrl(item.rep.email, item.letter.subject, item.let
         </div>
       </section>
 
-      <section class="card" v-if="region">
-        <h2>5. {{ t('step5') }}</h2>
-        <p v-if="!ready" class="note">{{ t('needName') }}</p>
-        <template v-else>
-          <p class="note">{{ t('previewFor', { name: letters[0].rep.name }) }}</p>
-          <div class="preview" tabindex="0" role="region" :aria-label="t('previewFor', { name: letters[0].rep.name })">{{ letters[0].letter.text }}</div>
-
+      <section class="card">
+        <h2><Icon name="mail" />{{ region ? 5 : 3 }}. {{ t('step5') }}</h2>
+        <p v-if="!ready" class="note"><Icon name="info" />{{ t('needName') }}</p>
+        <p v-else class="note">{{ t('previewFor', { name: letters[0].rep.name }) }}</p>
+        <div class="preview" :class="{ draft: !ready }">
+          <p class="fixed">{{ preview.greeting }}</p>
+          <p class="fixed body">{{ preview.paragraphs.join('\n\n') }}</p>
+          <p class="fixed">{{ preview.closing }}<br />{{ preview.signature.join('\n') }}</p>
+        </div>
+        <template v-if="ready">
           <div class="actions">
-            <button @click="downloadPdf">{{ t('pdf') }}</button>
-            <button class="secondary" @click="openPdf">{{ t('pdfOpen') }}</button>
-            <button class="secondary" @click="copyLetter(0)">{{ t('copy') }}</button>
-            <span v-if="copied === 'letter0'" class="ok" role="status">{{ t('copied') }}</span>
+            <button @click="downloadPdf"><Icon name="download" />{{ t('pdf') }}</button>
+            <button class="secondary" @click="openPdf"><Icon name="external" />{{ t('pdfOpen') }}</button>
+            <button class="secondary" @click="copyLetter(0)"><Icon name="copy" />{{ t('copy') }}</button>
+            <span v-if="copied === 'letter0'" class="ok" role="status"><Icon name="check" />{{ t('copied') }}</span>
           </div>
 
-          <h2 class="spaced">{{ t('send') }}</h2>
+          <h2 class="spaced"><Icon name="mail" />{{ t('send') }}</h2>
           <ul class="send">
             <li v-for="(item, i) in letters" :key="item.rep.id">
               <span>{{ item.rep.name }}<span class="note"> · {{ item.rep.role }}</span></span>
               <span class="actions tight">
-                <a v-if="item.rep.email" class="btn" :href="mailto(item)">{{ t('emailThem') }}</a>
+                <a v-if="item.rep.email" class="btn" :href="mailto(item)"><Icon name="mail" />{{ t('emailThem') }}</a>
                 <template v-else-if="item.rep.contactUrl || item.rep.website">
-                  <button class="secondary" @click="copyLetter(i)">{{ t('copy') }}</button>
+                  <button class="secondary" @click="copyLetter(i)"><Icon name="copy" />{{ t('copy') }}</button>
                   <a class="btn" :href="item.rep.contactUrl || item.rep.website" target="_blank" rel="noopener noreferrer">
-                    {{ item.rep.contactUrl ? t('contactForm') : t('website') }}
+                    <Icon name="external" />{{ item.rep.contactUrl ? t('contactForm') : t('website') }}
                   </a>
                 </template>
-                <span v-else class="note">{{ t('noContact') }}</span>
-                <span v-if="copied === `letter${i}` && i > 0" class="ok" role="status">{{ t('copied') }}</span>
+                <span v-else class="note"><Icon name="warn" />{{ t('noContact') }}</span>
+                <span v-if="copied === `letter${i}` && i > 0" class="ok" role="status"><Icon name="check" />{{ t('copied') }}</span>
               </span>
             </li>
           </ul>
-          <p class="note" v-if="letters.some((l) => !l.rep.email && (l.rep.contactUrl || l.rep.website))">{{ t('contactFormHint') }}</p>
+          <p class="note" v-if="letters.some((l) => !l.rep.email && (l.rep.contactUrl || l.rep.website))"><Icon name="info" />{{ t('contactFormHint') }}</p>
 
           <details class="sources">
-            <summary>{{ t('sources') }}</summary>
+            <summary><Icon name="book" />{{ t('sources') }}</summary>
             <ul>
-              <li v-for="s in concern.sources" :key="s.url"><a :href="s.url" target="_blank" rel="noopener noreferrer">{{ s.label }}</a></li>
+              <li v-for="s in concern.sources" :key="s.url"><a :href="s.url" target="_blank" rel="noopener noreferrer"><Icon :name="s.id === 'email' ? 'mail' : s.id" />{{ s.label }}</a></li>
             </ul>
           </details>
         </template>
       </section>
 
       <section class="card">
-        <h2>{{ t('shareTitle') }}</h2>
+        <h2><Icon name="share" />{{ t('shareTitle') }}</h2>
         <div class="share">
-          <button v-if="canNativeShare" @click="nativeShare(shareUrl, t('title'), t('shareText'))">{{ t('shareNative') }}</button>
-          <a v-for="s in targets" :key="s.id" class="btn secondary" :href="s.href" target="_blank" rel="noopener noreferrer">{{ s.label }}</a>
-          <button class="secondary" @click="copyLink">{{ t('copyLink') }}</button>
-          <span v-if="copied === 'link'" class="ok" role="status">{{ t('copied') }}</span>
+          <button v-if="canNativeShare" @click="nativeShare(shareUrl, t('title'), t('shareText'))"><Icon name="share" />{{ t('shareNative') }}</button>
+          <a v-for="s in targets" :key="s.id" class="btn secondary" :href="s.href" target="_blank" rel="noopener noreferrer"><Icon :name="s.id === 'email' ? 'mail' : s.id" />{{ s.label }}</a>
+          <button class="secondary" @click="copyLink"><Icon name="link" />{{ t('copyLink') }}</button>
+          <span v-if="copied === 'link'" class="ok" role="status"><Icon name="check" />{{ t('copied') }}</span>
         </div>
       </section>
       <footer class="card about">
-        <h2>{{ t('aboutTitle') }}</h2>
+        <h2><Icon name="info" />{{ t('aboutTitle') }}</h2>
         <p>{{ t('aboutIndependent') }}</p>
         <p>{{ t('aboutPrivacy') }}</p>
         <p>{{ t('aboutFacts', { date: content.concerns.asOf }) }}</p>
+        <p><a :href="`${BASE}flags/ATTRIBUTION.md`" target="_blank" rel="noopener noreferrer">{{ t('flagCredits') }}</a></p>
       </footer>
     </template>
   </main>

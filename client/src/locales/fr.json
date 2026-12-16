@@ -26,7 +26,7 @@
   "optional": "facultatif",
   "step5": "Votre lettre",
   "previewFor": "Aperçu pour {name}",
-  "needName": "Saisissez votre nom et choisissez au moins un destinataire pour créer votre lettre.",
+  "needName": "Ceci est un brouillon. Saisissez votre nom et choisissez au moins un destinataire pour remplir les [crochets] et activer le PDF, la copie et l'envoi.",
   "pdf": "Télécharger le PDF imprimable",
   "pdfOpen": "Ouvrir le PDF dans un nouvel onglet",
   "copy": "Copier le texte de la lettre",
@@ -48,5 +48,10 @@
   "aboutTitle": "À propos de cet outil",
   "aboutIndependent": "Il s'agit d'un outil indépendant pour écrire aux élus au sujet de la liberté de conscience et de religion. Il n'est ni géré par un gouvernement, un parti politique ou une organisation religieuse, ni affilié à l'un d'eux.",
   "aboutPrivacy": "Pas de compte, pas de témoins de connexion, pas de statistiques. Ce que vous saisissez reste dans votre navigateur et n'est jamais envoyé. Comme pour tout site web, votre connexion révèle votre adresse IP à l'hébergeur qui sert ces fichiers.",
-  "aboutFacts": "Les faits de chaque lettre sont cités en dessous et sont à jour au {date}. La plupart des chiffres de personnes emprisonnées sont fournis par les Témoins de Jéhovah et ne sont corroborés de façon indépendante que lorsque cela est indiqué."
+  "aboutFacts": "Les faits de chaque lettre sont cités en dessous et sont à jour au {date}. La plupart des chiffres de personnes emprisonnées sont fournis par les Témoins de Jéhovah et ne sont corroborés de façon indépendante que lorsque cela est indiqué.",
+  "phRecipient": "[Destinataire]",
+  "phName": "[Votre nom]",
+  "phRegion": "[votre région]",
+  "phCountry": "[votre pays]",
+  "flagCredits": "Crédits et licences des drapeaux"
 }

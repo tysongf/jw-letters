@@ -26,7 +26,7 @@
   "optional": "optional",
   "step5": "Your letter",
   "previewFor": "Preview for {name}",
-  "needName": "Enter your name and choose at least one recipient to create your letter.",
+  "needName": "This is a draft. Enter your name and choose at least one recipient to fill in the [brackets] and unlock the PDF, copy and send options.",
   "pdf": "Download printable PDF",
   "pdfOpen": "Open PDF in new tab",
   "copy": "Copy letter text",
@@ -48,5 +48,10 @@
   "aboutTitle": "About this tool",
   "aboutIndependent": "This is an independent tool for writing to elected representatives about freedom of conscience and religion. It is not run by or affiliated with any government, political party or religious organisation.",
   "aboutPrivacy": "No accounts, no cookies, no analytics. What you type stays in your browser and is never sent anywhere. Like any website, your connection reveals your IP address to the host that serves these files.",
-  "aboutFacts": "The facts in each letter are cited under it and are current to {date}. Most counts of people imprisoned are reported by Jehovah's Witnesses and independently corroborated only where noted."
+  "aboutFacts": "The facts in each letter are cited under it and are current to {date}. Most counts of people imprisoned are reported by Jehovah's Witnesses and independently corroborated only where noted.",
+  "phRecipient": "[Recipient]",
+  "phName": "[Your name]",
+  "phRegion": "[your region]",
+  "phCountry": "[your country]",
+  "flagCredits": "Flag credits and licences"
 }

@@ -18,10 +18,15 @@
     "test": "npm test -w pipeline && npm test -w client",
     "test:e2e": "npm run build && node --test e2e/flow.test.mjs",
     "data:validate": "node data/scripts/validate.mjs data/reps/*.json",
-    "i18n:export": "node scripts/i18n-export.mjs"
+    "i18n:export": "node scripts/i18n-export.mjs",
+    "flags:build": "node data/scripts/build-flags.mjs",
+    "android:strings": "node scripts/android-strings.mjs"
   },
   "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "axe-core": "^4.10.0",
-    "playwright-core": "^1.50.0"
+    "flag-icons": "^7.8.0",
+    "playwright-core": "^1.50.0",
+    "svgo": "^3.3.5"
   }
 }
