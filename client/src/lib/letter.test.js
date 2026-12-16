@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildLetter, greetingFor, mailtoUrl, LANGS } from './letter.js';
+import { buildLetter, greetingFor, mailtoUrl, recipientKind, LANGS } from './letter.js';
 import { detectLanguage, detectCountry } from './detect.js';
 
 const root = new URL('../../../data/', import.meta.url);
@@ -40,6 +40,31 @@ test('greeting uses gender, neutral fallback', () => {
 test('optional email/phone only appear when given', () => {
   const l = buildLetter({ templates, concern: concerns.concerns[0], lang: 'en', rep, sender: { name: 'A' }, regionName: 'X', countryName: 'Y' });
   assert.deepEqual(l.signature, ['A']);
+});
+
+test('recipient kind comes from category and level', () => {
+  assert.equal(recipientKind({ category: 'executive', level: 'national' }), 'executive');
+  assert.equal(recipientKind({ category: 'legislator', level: 'national' }), 'national');
+  assert.equal(recipientKind({ category: 'legislator', level: 'regional' }), 'regional');
+  assert.equal(recipientKind({ name: 'Unknown' }), null);
+});
+
+test('each recipient kind has an ask in every language, with the placeholders', () => {
+  for (const lang of LANGS) for (const kind of ['executive', 'national', 'regional']) {
+    const s = templates.languages[lang].recipient[kind];
+    assert.ok(s, `${lang}.${kind}`);
+    assert.match(s, /\{gov\}/, `${lang}.${kind} gov`);
+    assert.match(s, /\{ask\}/, `${lang}.${kind} ask`);
+  }
+});
+
+test('the ask follows the recipient kind, and unknown recipients keep the generic ask', () => {
+  const c = concerns.concerns[0];
+  const askLine = (r) => buildLetter({ templates, concern: c, lang: 'en', rep: { ...rep, ...r }, sender, regionName: 'X', countryName: 'Y' }).paragraphs[4];
+  assert.equal(askLine({ category: 'executive', level: 'national' }).startsWith('As a member of the government'), true);
+  assert.equal(askLine({ category: 'legislator', level: 'national' }).startsWith('As one of my national lawmakers'), true);
+  assert.equal(askLine({ category: 'legislator', level: 'regional' }).startsWith('As one of my regional lawmakers'), true);
+  assert.equal(askLine({}), templates.languages.en.ask.replace('{gov}', c.gov.en).replace('{ask}', c.ask.en));
 });
 
 test('mailto is encoded', () => {

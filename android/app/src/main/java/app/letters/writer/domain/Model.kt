@@ -31,6 +31,7 @@ data class LangTemplate(
     val thanks: String,
     val closing: String,
     val sources: String,
+    val recipient: Map<String, String> = emptyMap(),
 )
 
 @Serializable data class Templates(val languages: Map<String, LangTemplate>)
@@ -45,7 +46,10 @@ data class Rep(
 )
 
 data class Sender(val name: String, val email: String = "", val phone: String = "")
-data class RepForLetter(val name: String, val familyName: String?, val gender: String?)
+data class RepForLetter(
+    val name: String, val familyName: String?, val gender: String?,
+    val category: String? = null, val level: String? = null,
+)
 
 data class Letter(
     val subject: String, val greeting: String, val paragraphs: List<String>, val closing: String,

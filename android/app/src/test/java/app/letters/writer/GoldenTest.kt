@@ -18,7 +18,7 @@ class GoldenTest {
 
     @Test fun lettersMatchWebAppByteForByte() {
         val cases = json.parseToJsonElement(read("data/golden/letters.json")).jsonObject.getValue("cases").jsonArray
-        assertTrue("expected golden cases", cases.size >= 100)
+        assertTrue("expected golden cases", cases.size >= 180)
         for (c in cases) {
             val id = c.jsonObject.getValue("id").jsonPrimitive.content
             val input = c.jsonObject.getValue("input").jsonObject
@@ -26,7 +26,10 @@ class GoldenTest {
             val sender = input.getValue("sender").jsonObject
             val letter = LetterBuilder.build(
                 templates, concerns.getValue(input.getValue("concern").jsonPrimitive.content), input.getValue("lang").jsonPrimitive.content,
-                RepForLetter(rep.getValue("name").jsonPrimitive.content, rep["familyName"]?.jsonPrimitive?.contentOrNull, rep["gender"]?.jsonPrimitive?.contentOrNull),
+                RepForLetter(
+                    rep.getValue("name").jsonPrimitive.content, rep["familyName"]?.jsonPrimitive?.contentOrNull, rep["gender"]?.jsonPrimitive?.contentOrNull,
+                    rep["category"]?.jsonPrimitive?.contentOrNull, rep["level"]?.jsonPrimitive?.contentOrNull,
+                ),
                 Sender(sender.getValue("name").jsonPrimitive.content, sender.getValue("email").jsonPrimitive.content, sender.getValue("phone").jsonPrimitive.content),
                 input.getValue("regionName").jsonPrimitive.content, input.getValue("countryName").jsonPrimitive.content,
             )

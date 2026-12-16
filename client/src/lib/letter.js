@@ -12,6 +12,16 @@ export function greetingFor(tpl, rep, lang) {
 }
 
 /**
+ * Which kind of recipient this is, from fields the rep dataset already holds. Null when unknown
+ * (the placeholder recipient in the preview), which keeps the generic ask.
+ */
+export function recipientKind(rep) {
+  if (rep.category === 'executive') return 'executive';
+  if (rep.category === 'legislator') return rep.level === 'regional' ? 'regional' : 'national';
+  return null;
+}
+
+/**
  * @returns {{subject:string, greeting:string, paragraphs:string[], closing:string,
  *            signature:string[], sources:{label:string,url:string}[], sourcesLabel:string, text:string}}
  */
@@ -28,7 +38,7 @@ export function buildLetter({ templates, concern, lang, rep, sender, regionName,
     `${fill(tpl.intro, vars)} ${fill(tpl.concern, vars)}`,
     ...concern.facts[L].map((f) => fill(f, counts)),
     concern.legal[L],
-    fill(tpl.ask, vars),
+    fill(tpl.recipient?.[recipientKind(rep)] ?? tpl.ask, vars),
     tpl.thanks,
   ];
   const signature = [sender.name.trim()];
