@@ -73,7 +73,7 @@ fun LettersApp(data: RefData, flags: FlagIndex) {
         val countryLabel = if (country.isEmpty()) stringResource(R.string.ph_country) else countryName(country)
         fun letterFor(rep: Rep?) = LetterBuilder.build(
             templates, concern, lang,
-            rep?.let { RepForLetter(it.name, it.familyName, it.gender) } ?: RepForLetter(phRecipient, phRecipient, null),
+            rep?.let { RepForLetter(it.name, it.familyName, it.gender, it.category, it.level) } ?: RepForLetter(phRecipient, phRecipient, null),
             sender, regionLabel, countryLabel,
         )
         val preview = letterFor(chosen.firstOrNull())

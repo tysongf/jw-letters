@@ -13,18 +13,29 @@ const SENDERS = [
   { name: 'Sam Writer', email: 'sam@example.org', phone: '+1 555 0100' },
   { name: 'Sam Writer', email: '', phone: '' },
 ];
+// Recipient kinds (see recipientKind in letter.js), one case each.
+const KIND_REPS = [
+  { category: 'executive', level: 'national' },
+  { category: 'legislator', level: 'national' },
+  { category: 'legislator', level: 'regional' },
+];
 
 export function generate() {
   const letters = [];
-  for (const lang of LANGS) for (const c of concerns) for (const gender of ['F', 'M', null]) for (const [si, sender] of SENDERS.entries()) {
-    const rep = { name: 'Ada Example', familyName: 'Example', gender };
+  const add = (lang, c, rep, sender, si, idSuffix = '') => {
     const l = buildLetter({ templates, concern: c, lang, rep, sender, regionName: 'Ontario', countryName: COUNTRY[lang] });
     letters.push({
-      id: `${lang}/${c.code}/${gender ?? 'N'}/${si}`,
+      id: `${lang}/${c.code}/${rep.gender ?? 'N'}/${si}${idSuffix}`,
       input: { lang, concern: c.code, rep, sender, regionName: 'Ontario', countryName: COUNTRY[lang] },
       output: { subject: l.subject, greeting: l.greeting, paragraphs: l.paragraphs, closing: l.closing, signature: l.signature, text: l.text },
       mailto: mailtoUrl('ada@example.org', l.subject, l.text),
     });
+  };
+  for (const lang of LANGS) for (const c of concerns) for (const gender of ['F', 'M', null]) for (const [si, sender] of SENDERS.entries()) {
+    add(lang, c, { name: 'Ada Example', familyName: 'Example', gender }, sender, si);
+  }
+  for (const lang of LANGS) for (const c of concerns) for (const kind of KIND_REPS) {
+    add(lang, c, { name: 'Ada Example', familyName: 'Example', gender: 'F', ...kind }, SENDERS[0], 0, `/${kind.category}-${kind.level}`);
   }
   const detection = [
     [['fr-CA', 'en'], 'Europe/Paris', ['CA', 'US']], [['ja'], 'America/Vancouver', ['CA', 'US']], [['en'], 'America/Chicago', ['CA', 'US']],

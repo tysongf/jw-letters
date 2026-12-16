@@ -8,7 +8,7 @@ The web app and the Android app consume one versioned artifact, built by `npm ru
 |---|---|
 | `dist/android/jw-letters.db` | SQLite, ~5 MB, read-only reference data. Bundle it in `assets/`. |
 | `dist/android/manifest.json` | `format` (schema version), `dataVersion`, `generatedAt`, `repCount`, `dbSha256`, `dbBytes`. |
-| `data/golden/letters.json` | 120 reference letters (4 languages x 5 concerns x 3 genders x 2 sender shapes) with exact expected text and `mailto:` URLs. |
+| `data/golden/letters.json` | 180 reference letters: 120 (4 languages x 5 concerns x 3 genders x 2 sender shapes) plus 60 for the three recipient kinds (executive, national and regional legislators). Each has exact expected text and `mailto:` URLs. |
 | `data/golden/detection.json` | Reference outputs for language and country detection. |
 
 Check `PRAGMA user_version` equals `manifest.format` when opening. Open the database read-only with the platform `SQLiteDatabase`, or copy it out of assets once and open it with any SQLite library. Room's prepackaged-database loader expects Room's own metadata table, so plain SQLite is simpler.
@@ -36,8 +36,9 @@ Source of truth: `client/src/lib/letter.js`. Reproduce it exactly, then check ev
 1. `{name}`-style placeholders are replaced from a vars map. Unknown placeholders are left as they are.
 2. Vars: `region`, `country` (localised country name), `in`, `gov`, `ask` (from the concern, in the letter language). Concern `counts` fill `{n}`, `{p}`, `{usc}` inside facts only.
 3. Greeting key is `F` or `M` from `rep.gender`, otherwise `N`. English uses the full name, other languages use `familyName`, falling back to `name`.
-4. Paragraph order: intro + one space + concern; each fact; legal; ask; thanks. Then closing, signature (name, then email and phone only if non-blank after trimming), then the sources block (`label: url`).
-5. `mailto:` is built with percent-encoding of subject and body; the address keeps a literal `@`.
+4. The ask paragraph is `templates.recipient[kind]` when the rep has a category, otherwise `templates.ask`. `kind` is `executive` for category `executive`, `regional` for a legislator with level `regional`, and `national` for any other legislator. With no category (the preview placeholder) use `templates.ask`. See `recipientKind` in `client/src/lib/letter.js`.
+5. Paragraph order: intro + one space + concern; each fact; legal; ask paragraph; thanks. Then closing, signature (name, then email and phone only if non-blank after trimming), then the sources block (`label: url`).
+6. `mailto:` is built with percent-encoding of subject and body; the address keeps a literal `@`.
 
 Language detection and country detection follow `client/src/lib/detect.js`. On Android use `LocaleList` and `TimeZone.getDefault().id` (same IANA ids). Never guess the region.
 

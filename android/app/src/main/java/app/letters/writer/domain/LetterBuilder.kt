@@ -18,6 +18,16 @@ object LetterBuilder {
         return fill(tpl.greeting.getValue(key), mapOf("name" to name))
     }
 
+    /** Same as recipientKind() in client/src/lib/letter.js. Null when the rep has no category. */
+    fun recipientKind(rep: RepForLetter): String? = when (rep.category) {
+        "executive" -> "executive"
+        "legislator" -> if (rep.level == "regional") "regional" else "national"
+        else -> null
+    }
+
+    private fun recipientAsk(tpl: LangTemplate, rep: RepForLetter): String? =
+        recipientKind(rep)?.let { tpl.recipient[it] }
+
     fun build(
         templates: Templates, concern: Concern, lang: String, rep: RepForLetter, sender: Sender,
         regionName: String, countryName: String,
@@ -33,7 +43,7 @@ object LetterBuilder {
             add("${fill(tpl.intro, vars)} ${fill(tpl.concern, vars)}")
             concern.facts.getValue(l).forEach { add(fill(it, counts)) }
             add(concern.legal.getValue(l))
-            add(fill(tpl.ask, vars))
+            add(fill(recipientAsk(tpl, rep) ?: tpl.ask, vars))
             add(tpl.thanks)
         }
         val signature = buildList {
