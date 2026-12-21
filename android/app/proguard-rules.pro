@@ -1,0 +1,5 @@
+-keepattributes *Annotation*, InnerClasses
+-dontnote kotlinx.serialization.**
+-keep,includedescriptorclasses class app.letters.writer.**$$serializer { *; }
+-keepclassmembers class app.letters.writer.** { *** Companion; }
+-keepclasseswithmembers class app.letters.writer.** { kotlinx.serialization.KSerializer serializer(...); }

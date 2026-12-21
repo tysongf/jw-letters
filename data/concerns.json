@@ -1,0 +1,329 @@
+{
+  "asOf": "2026-12",
+  "note": "Counts are self-reported by Jehovah's Witnesses (jw.org) unless a USCIRF figure is named. Update counts and asOf here, then run `npm run seed`. Placeholders {n}, {p}, {usc} are filled from `counts`. All four languages need native-speaker review before launch.",
+  "concerns": [
+    {
+      "code": "RU",
+      "counts": {
+        "n": 163,
+        "usc": 190
+      },
+      "name": {
+        "en": "Russia",
+        "fr": "la Russie",
+        "de": "Russland",
+        "es": "Rusia"
+      },
+      "facts": {
+        "en": [
+          "In April 2017 the Supreme Court of Russia banned and liquidated the legal entities of Jehovah's Witnesses as \"extremist\". Since then, individual Witnesses have been raided, arrested and prosecuted for peaceful worship.",
+          "As of December 2026, Jehovah's Witnesses report that at least {n} of their members are held in pretrial detention or are serving forced-labour or prison sentences. The U.S. Commission on International Religious Freedom (USCIRF), in its 2026 annual report, counted approximately {usc} Jehovah's Witnesses in pretrial detention, prison, under house arrest or in forced labour during 2025."
+        ],
+        "fr": [
+          "En avril 2017, la Cour suprême de Russie a interdit et liquidé les entités juridiques des Témoins de Jéhovah, les qualifiant d'« extrémistes ». Depuis, des Témoins ont fait l'objet de perquisitions, d'arrestations et de poursuites pour avoir pratiqué paisiblement leur culte.",
+          "En décembre 2026, les Témoins de Jéhovah indiquent qu'au moins {n} d'entre eux sont en détention provisoire ou purgent des peines de travaux forcés ou de prison. La Commission des États-Unis sur la liberté religieuse internationale (USCIRF), dans son rapport annuel 2026, a dénombré environ {usc} Témoins de Jéhovah en détention provisoire, en prison, assignés à résidence ou astreints au travail forcé en 2025."
+        ],
+        "de": [
+          "Im April 2017 verbot der Oberste Gerichtshof Russlands die juristischen Einheiten der Zeugen Jehovas als „extremistisch“ und löste sie auf. Seitdem werden einzelne Zeugen Jehovas wegen friedlicher Religionsausübung durchsucht, festgenommen und strafrechtlich verfolgt.",
+          "Nach Angaben der Zeugen Jehovas befinden sich im Dezember 2026 mindestens {n} von ihnen in Untersuchungshaft oder verbüßen Zwangsarbeits- oder Haftstrafen. Die US-Kommission für internationale Religionsfreiheit (USCIRF) zählte in ihrem Jahresbericht 2026 für das Jahr 2025 rund {usc} Zeugen Jehovas in Untersuchungshaft, Haft, Hausarrest oder Zwangsarbeit."
+        ],
+        "es": [
+          "En abril de 2017, el Tribunal Supremo de Rusia prohibió y liquidó las entidades jurídicas de los testigos de Jehová por considerarlas «extremistas». Desde entonces, testigos de Jehová han sufrido registros, detenciones y procesos penales por practicar pacíficamente su culto.",
+          "En diciembre de 2026, los testigos de Jehová informan de que al menos {n} de ellos están en prisión preventiva o cumplen condenas de trabajos forzados o de prisión. La Comisión de EE. UU. sobre Libertad Religiosa Internacional (USCIRF), en su informe anual de 2026, contó aproximadamente {usc} testigos de Jehová en prisión preventiva, en prisión, bajo arresto domiciliario o en trabajos forzados durante 2025."
+        ]
+      },
+      "legal": {
+        "en": "Russia is a party to the International Covenant on Civil and Political Rights, Article 18 of which guarantees freedom of thought, conscience and religion.",
+        "fr": "La Russie est partie au Pacte international relatif aux droits civils et politiques, dont l'article 18 garantit la liberté de pensée, de conscience et de religion.",
+        "de": "Russland ist Vertragsstaat des Internationalen Pakts über bürgerliche und politische Rechte, dessen Artikel 18 die Gedanken-, Gewissens- und Religionsfreiheit garantiert.",
+        "es": "Rusia es parte en el Pacto Internacional de Derechos Civiles y Políticos, cuyo artículo 18 garantiza la libertad de pensamiento, de conciencia y de religión."
+      },
+      "ask": {
+        "en": "release those imprisoned for peacefully practising their faith and end the prosecutions",
+        "fr": "libérer les personnes emprisonnées pour avoir pratiqué paisiblement leur foi et mettre fin aux poursuites",
+        "de": "die wegen friedlicher Religionsausübung Inhaftierten freizulassen und die Strafverfolgung zu beenden",
+        "es": "liberar a quienes están presos por practicar pacíficamente su fe y poner fin a los procesos"
+      },
+      "sources": [
+        {
+          "label": "jw.org: Jehovah's Witnesses Imprisoned for Their Faith, By Location",
+          "url": "https://www.jw.org/en/news/region/global/jehovahs-witnesses-in-prison/",
+          "retrieved": "2026-12-15"
+        },
+        {
+          "label": "USCIRF 2026 Annual Report, Russia chapter",
+          "url": "https://www.uscirf.gov/sites/default/files/2026-03/USCIRF%202026%20Annual%20Report%20Russia.pdf",
+          "retrieved": "2026-12-15"
+        }
+      ],
+      "in": {
+        "en": "in Russia",
+        "fr": "en Russie",
+        "de": "in Russland",
+        "es": "en Rusia"
+      },
+      "gov": {
+        "en": "with the government of Russia",
+        "fr": "auprès du gouvernement russe",
+        "de": "gegenüber der russischen Regierung",
+        "es": "ante el gobierno de Rusia"
+      }
+    },
+    {
+      "code": "CRIMEA",
+      "counts": {
+        "n": 9
+      },
+      "name": {
+        "en": "Crimea (under Russian control)",
+        "fr": "la Crimée (sous contrôle russe)",
+        "de": "die Krim (unter russischer Kontrolle)",
+        "es": "Crimea (bajo control ruso)"
+      },
+      "facts": {
+        "en": [
+          "Russia's 2017 ban on Jehovah's Witnesses has been enforced in Crimea, where raids and arrests have followed.",
+          "As of December 2026, Jehovah's Witnesses report that {n} of their members are imprisoned in Crimea, all charged with promoting extremist activities."
+        ],
+        "fr": [
+          "L'interdiction des Témoins de Jéhovah prononcée par la Russie en 2017 est appliquée en Crimée, où des perquisitions et des arrestations ont eu lieu.",
+          "En décembre 2026, les Témoins de Jéhovah indiquent que {n} d'entre eux sont emprisonnés en Crimée, tous accusés de promotion d'activités extrémistes."
+        ],
+        "de": [
+          "Das russische Verbot der Zeugen Jehovas von 2017 wird auch auf der Krim durchgesetzt, wo es zu Durchsuchungen und Festnahmen kam.",
+          "Nach Angaben der Zeugen Jehovas sind im Dezember 2026 auf der Krim {n} von ihnen inhaftiert, alle wegen angeblicher Förderung extremistischer Aktivitäten angeklagt."
+        ],
+        "es": [
+          "La prohibición de los testigos de Jehová impuesta por Rusia en 2017 se aplica en Crimea, donde ha habido registros y detenciones.",
+          "En diciembre de 2026, los testigos de Jehová informan de que {n} de ellos están encarcelados en Crimea, todos acusados de promover actividades extremistas."
+        ]
+      },
+      "legal": {
+        "en": "Article 18 of the International Covenant on Civil and Political Rights guarantees freedom of thought, conscience and religion, and Russia, which exercises control over Crimea, is a party to it.",
+        "fr": "L'article 18 du Pacte international relatif aux droits civils et politiques garantit la liberté de pensée, de conscience et de religion, et la Russie, qui exerce son contrôle sur la Crimée, y est partie.",
+        "de": "Artikel 18 des Internationalen Pakts über bürgerliche und politische Rechte garantiert die Gedanken-, Gewissens- und Religionsfreiheit; Russland, das die Krim kontrolliert, ist Vertragsstaat.",
+        "es": "El artículo 18 del Pacto Internacional de Derechos Civiles y Políticos garantiza la libertad de pensamiento, de conciencia y de religión, y Rusia, que ejerce el control sobre Crimea, es parte en él."
+      },
+      "ask": {
+        "en": "release those imprisoned for peacefully practising their faith and end the prosecutions",
+        "fr": "libérer les personnes emprisonnées pour avoir pratiqué paisiblement leur foi et mettre fin aux poursuites",
+        "de": "die wegen friedlicher Religionsausübung Inhaftierten freizulassen und die Strafverfolgung zu beenden",
+        "es": "liberar a quienes están presos por practicar pacíficamente su fe y poner fin a los procesos"
+      },
+      "sources": [
+        {
+          "label": "jw.org: Jehovah's Witnesses Imprisoned for Their Faith, By Location",
+          "url": "https://www.jw.org/en/news/region/global/jehovahs-witnesses-in-prison/",
+          "retrieved": "2026-12-15"
+        },
+        {
+          "label": "USCIRF 2026 Annual Report, Russia chapter (Russian-occupied Crimea)",
+          "url": "https://www.uscirf.gov/sites/default/files/2026-03/USCIRF%202026%20Annual%20Report%20Russia.pdf",
+          "retrieved": "2026-12-15"
+        }
+      ],
+      "in": {
+        "en": "in Crimea",
+        "fr": "en Crimée",
+        "de": "auf der Krim",
+        "es": "en Crimea"
+      },
+      "gov": {
+        "en": "with the authorities exercising control over Crimea",
+        "fr": "auprès des autorités qui exercent le contrôle sur la Crimée",
+        "de": "gegenüber den Behörden, die die Krim kontrollieren",
+        "es": "ante las autoridades que ejercen el control en Crimea"
+      }
+    },
+    {
+      "code": "ER",
+      "counts": {
+        "n": 64
+      },
+      "name": {
+        "en": "Eritrea",
+        "fr": "l'Érythrée",
+        "de": "Eritrea",
+        "es": "Eritrea"
+      },
+      "facts": {
+        "en": [
+          "In 1994 the Eritrean president revoked the citizenship of Jehovah's Witnesses after they declined, on grounds of conscience, to take part in the 1993 independence referendum and to perform military service.",
+          "As of December 2026, Jehovah's Witnesses report that {n} of their members are in prison, none of whom has been charged or sentenced. USCIRF's 2026 annual report likewise states that {n} Jehovah's Witnesses remained detained in 2025 and that the government rarely formally charges or sentences them."
+        ],
+        "fr": [
+          "En 1994, le président érythréen a retiré la citoyenneté des Témoins de Jéhovah, qui avaient refusé, par conscience, de participer au référendum d'indépendance de 1993 et d'effectuer le service militaire.",
+          "En décembre 2026, les Témoins de Jéhovah indiquent que {n} d'entre eux sont en prison, sans qu'aucun n'ait été inculpé ni condamné. Le rapport annuel 2026 de l'USCIRF indique de même que {n} Témoins de Jéhovah restaient détenus en 2025 et que le gouvernement les inculpe ou les condamne rarement de manière formelle."
+        ],
+        "de": [
+          "1994 entzog der eritreische Präsident den Zeugen Jehovas die Staatsbürgerschaft, nachdem sie aus Gewissensgründen die Teilnahme am Unabhängigkeitsreferendum von 1993 und den Militärdienst abgelehnt hatten.",
+          "Nach Angaben der Zeugen Jehovas sind im Dezember 2026 {n} von ihnen inhaftiert, keiner davon angeklagt oder verurteilt. Auch der USCIRF-Jahresbericht 2026 stellt fest, dass 2025 {n} Zeugen Jehovas in Haft blieben und die Regierung sie nur selten förmlich anklagt oder verurteilt."
+        ],
+        "es": [
+          "En 1994, el presidente de Eritrea revocó la ciudadanía de los testigos de Jehová después de que, por motivos de conciencia, se negaran a participar en el referéndum de independencia de 1993 y a prestar el servicio militar.",
+          "En diciembre de 2026, los testigos de Jehová informan de que {n} de ellos están en prisión, sin que ninguno haya sido acusado ni condenado. El informe anual de 2026 de la USCIRF también señala que {n} testigos de Jehová seguían detenidos en 2025 y que el gobierno rara vez los acusa o condena formalmente."
+        ]
+      },
+      "legal": {
+        "en": "Eritrea is a party to the International Covenant on Civil and Political Rights, Article 18 of which guarantees freedom of thought, conscience and religion.",
+        "fr": "L'Érythrée est partie au Pacte international relatif aux droits civils et politiques, dont l'article 18 garantit la liberté de pensée, de conscience et de religion.",
+        "de": "Eritrea ist Vertragsstaat des Internationalen Pakts über bürgerliche und politische Rechte, dessen Artikel 18 die Gedanken-, Gewissens- und Religionsfreiheit garantiert.",
+        "es": "Eritrea es parte en el Pacto Internacional de Derechos Civiles y Políticos, cuyo artículo 18 garantiza la libertad de pensamiento, de conciencia y de religión."
+      },
+      "ask": {
+        "en": "release those detained without charge or trial for their religious beliefs",
+        "fr": "libérer les personnes détenues sans inculpation ni procès en raison de leurs convictions religieuses",
+        "de": "die wegen ihres Glaubens ohne Anklage und Verfahren Inhaftierten freizulassen",
+        "es": "liberar a quienes están detenidos sin cargos ni juicio por sus creencias religiosas"
+      },
+      "sources": [
+        {
+          "label": "jw.org: Jehovah's Witnesses Imprisoned for Their Faith, By Location",
+          "url": "https://www.jw.org/en/news/region/global/jehovahs-witnesses-in-prison/",
+          "retrieved": "2026-12-15"
+        },
+        {
+          "label": "USCIRF 2026 Annual Report, Eritrea chapter",
+          "url": "https://www.uscirf.gov/sites/default/files/2026-03/USCIRF%202026%20Annual%20Report%20Eritrea.pdf",
+          "retrieved": "2026-12-15"
+        }
+      ],
+      "in": {
+        "en": "in Eritrea",
+        "fr": "en Érythrée",
+        "de": "in Eritrea",
+        "es": "en Eritrea"
+      },
+      "gov": {
+        "en": "with the government of Eritrea",
+        "fr": "auprès du gouvernement érythréen",
+        "de": "gegenüber der eritreischen Regierung",
+        "es": "ante el gobierno de Eritrea"
+      }
+    },
+    {
+      "code": "SG",
+      "counts": {
+        "n": 12,
+        "p": 4
+      },
+      "name": {
+        "en": "Singapore",
+        "fr": "Singapour",
+        "de": "Singapur",
+        "es": "Singapur"
+      },
+      "facts": {
+        "en": [
+          "Singapore enforces compulsory military service and does not recognise conscientious objection. Those who refuse face prison sentences of up to 30 months.",
+          "As of December 2026, Jehovah's Witnesses report that {n} young Witnesses are imprisoned in Singapore for conscientious objection, {p} of them serving a second sentence."
+        ],
+        "fr": [
+          "Singapour impose le service militaire obligatoire et ne reconnaît pas l'objection de conscience. Les personnes qui refusent encourent jusqu'à 30 mois de prison.",
+          "En décembre 2026, les Témoins de Jéhovah indiquent que {n} jeunes Témoins sont emprisonnés à Singapour pour objection de conscience, dont {p} purgent une deuxième peine."
+        ],
+        "de": [
+          "Singapur erzwingt den Wehrdienst und erkennt die Kriegsdienstverweigerung aus Gewissensgründen nicht an. Wer sich weigert, muss mit bis zu 30 Monaten Haft rechnen.",
+          "Nach Angaben der Zeugen Jehovas sind im Dezember 2026 {n} junge Zeugen in Singapur wegen Gewissensverweigerung inhaftiert, {p} von ihnen verbüßen eine zweite Strafe."
+        ],
+        "es": [
+          "Singapur impone el servicio militar obligatorio y no reconoce la objeción de conciencia. Quienes se niegan se enfrentan a penas de hasta 30 meses de prisión.",
+          "En diciembre de 2026, los testigos de Jehová informan de que {n} jóvenes testigos están encarcelados en Singapur por objeción de conciencia, {p} de ellos cumpliendo una segunda condena."
+        ]
+      },
+      "legal": {
+        "en": "Article 18 of the Universal Declaration of Human Rights affirms everyone's right to freedom of thought, conscience and religion.",
+        "fr": "L'article 18 de la Déclaration universelle des droits de l'homme affirme le droit de chacun à la liberté de pensée, de conscience et de religion.",
+        "de": "Artikel 18 der Allgemeinen Erklärung der Menschenrechte bekräftigt das Recht jedes Menschen auf Gedanken-, Gewissens- und Religionsfreiheit.",
+        "es": "El artículo 18 de la Declaración Universal de Derechos Humanos afirma el derecho de toda persona a la libertad de pensamiento, de conciencia y de religión."
+      },
+      "ask": {
+        "en": "recognise conscientious objection and offer a civilian alternative to military service",
+        "fr": "reconnaître l'objection de conscience et offrir un service civil de remplacement",
+        "de": "die Kriegsdienstverweigerung anzuerkennen und einen zivilen Ersatzdienst anzubieten",
+        "es": "reconocer la objeción de conciencia y ofrecer un servicio civil alternativo"
+      },
+      "sources": [
+        {
+          "label": "jw.org: Jehovah's Witnesses Imprisoned for Their Faith, By Location",
+          "url": "https://www.jw.org/en/news/region/global/jehovahs-witnesses-in-prison/",
+          "retrieved": "2026-12-15"
+        }
+      ],
+      "in": {
+        "en": "in Singapore",
+        "fr": "à Singapour",
+        "de": "in Singapur",
+        "es": "en Singapur"
+      },
+      "gov": {
+        "en": "with the government of Singapore",
+        "fr": "auprès du gouvernement de Singapour",
+        "de": "gegenüber der Regierung Singapurs",
+        "es": "ante el gobierno de Singapur"
+      }
+    },
+    {
+      "code": "UA",
+      "counts": {
+        "n": 20,
+        "p": 13
+      },
+      "name": {
+        "en": "Ukraine",
+        "fr": "l'Ukraine",
+        "de": "die Ukraine",
+        "es": "Ucrania"
+      },
+      "facts": {
+        "en": [
+          "I recognise that Ukraine is defending itself against a war of aggression. Ukrainian law has long allowed alternative civilian service for conscientious objectors, but since the full-scale invasion in February 2022 it makes no provision for such service during mobilisation, and conscientious objectors have been prosecuted.",
+          "As of December 2026, Jehovah's Witnesses report that {n} of their members are imprisoned and {p} are in pretrial detention in Ukraine for conscientious objection."
+        ],
+        "fr": [
+          "Je reconnais que l'Ukraine se défend contre une guerre d'agression. La loi ukrainienne autorise depuis longtemps un service civil de remplacement pour les objecteurs de conscience, mais depuis l'invasion à grande échelle de février 2022, elle ne prévoit pas ce service pendant la mobilisation, et des objecteurs de conscience ont été poursuivis.",
+          "En décembre 2026, les Témoins de Jéhovah indiquent que {n} d'entre eux sont emprisonnés et {p} en détention provisoire en Ukraine pour objection de conscience."
+        ],
+        "de": [
+          "Ich erkenne an, dass sich die Ukraine gegen einen Angriffskrieg verteidigt. Das ukrainische Recht erlaubt Kriegsdienstverweigerern seit Langem einen zivilen Ersatzdienst, sieht diesen aber seit der Invasion im Februar 2022 während der Mobilisierung nicht vor, und Kriegsdienstverweigerer wurden strafrechtlich verfolgt.",
+          "Nach Angaben der Zeugen Jehovas sind im Dezember 2026 in der Ukraine {n} von ihnen wegen Gewissensverweigerung inhaftiert und {p} in Untersuchungshaft."
+        ],
+        "es": [
+          "Reconozco que Ucrania se defiende de una guerra de agresión. La ley ucraniana permite desde hace tiempo un servicio civil alternativo para los objetores de conciencia, pero desde la invasión a gran escala de febrero de 2022 no lo prevé durante la movilización, y se ha procesado a objetores de conciencia.",
+          "En diciembre de 2026, los testigos de Jehová informan de que {n} de ellos están encarcelados y {p} en prisión preventiva en Ucrania por objeción de conciencia."
+        ]
+      },
+      "legal": {
+        "en": "Ukraine is a party to the International Covenant on Civil and Political Rights, Article 18 of which guarantees freedom of thought, conscience and religion; the UN Human Rights Committee's General Comment No. 22 (paragraph 11) recognises that a right to conscientious objection can be derived from that Article.",
+        "fr": "L'Ukraine est partie au Pacte international relatif aux droits civils et politiques, dont l'article 18 garantit la liberté de pensée, de conscience et de religion ; l'Observation générale n° 22 du Comité des droits de l'homme de l'ONU (paragraphe 11) reconnaît qu'un droit à l'objection de conscience peut être déduit de cet article.",
+        "de": "Die Ukraine ist Vertragsstaat des Internationalen Pakts über bürgerliche und politische Rechte, dessen Artikel 18 die Gedanken-, Gewissens- und Religionsfreiheit garantiert; der Menschenrechtsausschuss der Vereinten Nationen erkennt in seiner Allgemeinen Bemerkung Nr. 22 (Absatz 11) an, dass sich aus diesem Artikel ein Recht auf Kriegsdienstverweigerung ableiten lässt.",
+        "es": "Ucrania es parte en el Pacto Internacional de Derechos Civiles y Políticos, cuyo artículo 18 garantiza la libertad de pensamiento, de conciencia y de religión; la Observación general n.º 22 (párrafo 11) del Comité de Derechos Humanos de la ONU reconoce que de ese artículo puede derivarse un derecho a la objeción de conciencia."
+      },
+      "ask": {
+        "en": "provide alternative civilian service during martial law and release conscientious objectors held for refusing military service",
+        "fr": "offrir un service civil de remplacement pendant la loi martiale et libérer les objecteurs de conscience détenus pour avoir refusé le service militaire",
+        "de": "während des Kriegsrechts einen zivilen Ersatzdienst anzubieten und inhaftierte Kriegsdienstverweigerer freizulassen",
+        "es": "ofrecer un servicio civil alternativo durante la ley marcial y liberar a los objetores de conciencia detenidos por negarse al servicio militar"
+      },
+      "sources": [
+        {
+          "label": "jw.org: Jehovah's Witnesses Imprisoned for Their Faith, By Location",
+          "url": "https://www.jw.org/en/news/region/global/jehovahs-witnesses-in-prison/",
+          "retrieved": "2026-12-15"
+        }
+      ],
+      "in": {
+        "en": "in Ukraine",
+        "fr": "en Ukraine",
+        "de": "in der Ukraine",
+        "es": "en Ucrania"
+      },
+      "gov": {
+        "en": "with the government of Ukraine",
+        "fr": "auprès du gouvernement ukrainien",
+        "de": "gegenüber der ukrainischen Regierung",
+        "es": "ante el gobierno de Ucrania"
+      }
+    }
+  ]
+}

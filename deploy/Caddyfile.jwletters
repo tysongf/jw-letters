@@ -1,0 +1,28 @@
+jwletters.com {
+    root * /var/www/jw-letters
+    encode zstd gzip
+
+    header {
+        Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; object-src 'none'"
+        Referrer-Policy "no-referrer"
+        X-Content-Type-Options "nosniff"
+        Permissions-Policy "geolocation=(), camera=(), microphone=(), interest-cohort=()"
+        Cross-Origin-Opener-Policy "same-origin"
+    }
+
+    @immutableData {
+        path /data/*
+        not path /data/v1/manifest.json
+    }
+    header @immutableData Cache-Control "public, max-age=31536000, immutable"
+
+    @manifest path /data/v1/manifest.json
+    header @manifest Cache-Control "no-cache"
+
+    file_server
+}
+
+www.jwletters.com {
+    redir https://jwletters.com{uri} permanent
+}
+

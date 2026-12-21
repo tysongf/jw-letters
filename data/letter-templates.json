@@ -1,0 +1,65 @@
+{
+  "note": "Deliberately basic. Placeholders: {name} {region} {country} {in} {gov} {ask}. Paragraph order is fixed in client/src/lib/letter.js. Greeting keys: F, M, N (neutral/unknown gender). All languages need native-speaker review.",
+  "languages": {
+    "en": {
+      "subject": "Jehovah's Witnesses imprisoned for their faith {in}",
+      "greeting": { "F": "Dear {name},", "M": "Dear {name},", "N": "Dear {name}," },
+      "intro": "I am writing as a resident of {region}, {country}, about a matter of religious freedom.",
+      "concern": "I am concerned that Jehovah's Witnesses are being imprisoned for their faith or conscience {in}.",
+      "ask": "I respectfully ask that you raise this matter {gov} and press for action to {ask}.",
+      "recipient": {
+        "executive": "As a member of the government, I respectfully ask you to raise this matter {gov} and press for action to {ask}, and to tell me what steps you will take.",
+        "national": "As one of my national lawmakers, I respectfully ask you to press the government to raise this matter {gov}, to support a parliamentary question or motion on it, and to work for action to {ask}.",
+        "regional": "As one of my regional lawmakers, I respectfully ask you to urge the national government to raise this matter {gov}, and to press for action to {ask}."
+      },
+      "thanks": "Thank you for your time and for considering this request. I would welcome a reply.",
+      "closing": "Sincerely,",
+      "sources": "Sources:"
+    },
+    "fr": {
+      "subject": "Témoins de Jéhovah emprisonnés pour leur foi {in}",
+      "greeting": { "F": "Madame {name},", "M": "Monsieur {name},", "N": "Madame, Monsieur," },
+      "intro": "Je vous écris en tant que résident(e) de {region}, {country}, au sujet d'une question de liberté religieuse.",
+      "concern": "Je suis préoccupé(e) par le fait que des Témoins de Jéhovah soient emprisonnés pour leur foi ou leur conscience {in}.",
+      "ask": "Je vous demande respectueusement de soulever cette question {gov} et d'agir pour {ask}.",
+      "recipient": {
+        "executive": "En tant que membre du gouvernement, je vous demande respectueusement de soulever cette question {gov} et d'agir pour {ask}, et de me faire savoir quelles mesures vous comptez prendre.",
+        "national": "En tant que parlementaire national(e), je vous demande respectueusement d'inviter le gouvernement à soulever cette question {gov}, de soutenir une question ou une motion parlementaire à ce sujet et d'agir pour {ask}.",
+        "regional": "En tant que parlementaire régional(e), je vous demande respectueusement d'inviter le gouvernement national à soulever cette question {gov} et d'agir pour {ask}."
+      },
+      "thanks": "Je vous remercie du temps que vous consacrerez à cette demande et serais heureux(se) de recevoir une réponse.",
+      "closing": "Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.",
+      "sources": "Sources :"
+    },
+    "de": {
+      "subject": "Wegen ihres Glaubens inhaftierte Zeugen Jehovas {in}",
+      "greeting": { "F": "Sehr geehrte Frau {name},", "M": "Sehr geehrter Herr {name},", "N": "Sehr geehrte Damen und Herren," },
+      "intro": "ich schreibe Ihnen als Einwohner(in) von {region}, {country}, zu einer Frage der Religionsfreiheit.",
+      "concern": "Mich beunruhigt, dass Zeugen Jehovas {in} wegen ihres Glaubens oder ihres Gewissens inhaftiert werden.",
+      "ask": "Ich bitte Sie respektvoll, dieses Anliegen {gov} anzusprechen und darauf hinzuwirken, {ask}.",
+      "recipient": {
+        "executive": "Als Mitglied der Regierung bitte ich Sie respektvoll, dieses Anliegen {gov} anzusprechen, darauf hinzuwirken, {ask}, und mir mitzuteilen, welche Schritte Sie unternehmen werden.",
+        "national": "Als Mitglied des nationalen Parlaments bitte ich Sie respektvoll, die Regierung aufzufordern, dieses Anliegen {gov} anzusprechen, eine parlamentarische Anfrage oder einen Antrag dazu zu unterstützen und darauf hinzuwirken, {ask}.",
+        "regional": "Als Mitglied eines regionalen Parlaments bitte ich Sie respektvoll, die nationale Regierung aufzufordern, dieses Anliegen {gov} anzusprechen und darauf hinzuwirken, {ask}."
+      },
+      "thanks": "Vielen Dank für Ihre Zeit und die Prüfung dieses Anliegens. Über eine Antwort würde ich mich freuen.",
+      "closing": "Mit freundlichen Grüßen",
+      "sources": "Quellen:"
+    },
+    "es": {
+      "subject": "Testigos de Jehová encarcelados por su fe {in}",
+      "greeting": { "F": "Estimada señora {name}:", "M": "Estimado señor {name}:", "N": "Estimados señores:" },
+      "intro": "Le escribo como residente de {region}, {country}, en relación con una cuestión de libertad religiosa.",
+      "concern": "Me preocupa que se encarcele a testigos de Jehová por su fe o su conciencia {in}.",
+      "ask": "Le ruego respetuosamente que plantee este asunto {gov} y que impulse medidas para {ask}.",
+      "recipient": {
+        "executive": "Como miembro del gobierno, le ruego respetuosamente que plantee este asunto {gov}, que impulse medidas para {ask} y que me informe de las medidas que tomará.",
+        "national": "Como miembro del parlamento nacional, le ruego respetuosamente que pida al gobierno que plantee este asunto {gov}, que apoye una pregunta o moción parlamentaria al respecto y que impulse medidas para {ask}.",
+        "regional": "Como miembro de un parlamento regional, le ruego respetuosamente que pida al gobierno nacional que plantee este asunto {gov} y que impulse medidas para {ask}."
+      },
+      "thanks": "Le agradezco su tiempo y que considere esta petición. Agradecería recibir una respuesta.",
+      "closing": "Atentamente,",
+      "sources": "Fuentes:"
+    }
+  }
+}

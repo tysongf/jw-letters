@@ -1,0 +1,33 @@
+{
+  "name": "jw-letters",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "workspaces": [
+    "pipeline",
+    "client"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:data": "npm run seed -w pipeline && npm run export -w pipeline",
+    "dev": "npm run build:data && npm run dev -w client",
+    "build": "npm run build:data && npm run build -w client",
+    "preview": "npm run preview -w client",
+    "test": "npm test -w pipeline && npm test -w client",
+    "test:e2e": "npm run build && node --test e2e/flow.test.mjs",
+    "data:validate": "node data/scripts/validate.mjs data/reps/*.json",
+    "i18n:export": "node scripts/i18n-export.mjs",
+    "flags:build": "node data/scripts/build-flags.mjs",
+    "android:strings": "node scripts/android-strings.mjs",
+    "deploy": "bash scripts/deploy.sh"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "axe-core": "^4.10.0",
+    "flag-icons": "^7.8.0",
+    "playwright-core": "^1.50.0",
+    "svgo": "^3.3.5"
+  }
+}

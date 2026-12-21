@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+.env
+.env.deploy
+.cache/
+data/.cache/
+client/public/data/
+dist/
+pipeline/data/
